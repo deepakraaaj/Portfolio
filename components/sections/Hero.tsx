@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail, Download, Phone, MapPin } from "lucide-react";
 import { profileData } from "@/data/portfolio";
+import TraceLines from "@/components/illustrations/TraceLines";
 
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -95,15 +96,18 @@ function AuroraBackground() {
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.06)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(ellipse_80%_65%_at_52%_18%,rgba(30,58,138,0.20),transparent_68%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.045)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_22%,transparent_72%)]" />
       <motion.div
         {...float}
-        className="absolute -top-24 left-1/4 h-72 w-72 md:h-96 md:w-96 rounded-full bg-indigo-400/30 dark:bg-indigo-600/20 blur-3xl"
+        className="absolute -top-24 left-1/4 h-72 w-72 md:h-96 md:w-96 rounded-full bg-indigo-400/25 dark:bg-blue-700/10 blur-3xl"
       />
       <motion.div
         {...float2}
-        className="absolute top-10 right-1/4 h-72 w-72 md:h-96 md:w-96 rounded-full bg-violet-400/25 dark:bg-violet-600/20 blur-3xl"
+        className="absolute top-10 right-1/4 h-72 w-72 md:h-96 md:w-96 rounded-full bg-violet-400/20 dark:bg-indigo-600/10 blur-3xl"
       />
+      {/* Traveling signal traces — a nod to LangSmith's trace visualization look */}
+      <TraceLines />
     </div>
   );
 }

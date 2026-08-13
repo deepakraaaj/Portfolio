@@ -56,12 +56,15 @@ const CustomNode = ({ data }: { data: { label: string; index: number; totalCount
   );
 };
 
-export default function ReactFlowWorkflow({ steps, id }: ReactFlowWorkflowProps) {
-  // Memoize nodeTypes inside the component to prevent Next.js HMR nodeTypes recreation warning
-  const nodeTypes = useMemo(() => ({
-    custom: CustomNode,
-  }), []);
+// Defined at module scope (not inside the component) so the reference stays
+// stable across re-renders and Fast Refresh — avoids React Flow's "new
+// nodeTypes object" warning, which a component-local useMemo can't prevent
+// since Fast Refresh re-executes the whole module anyway.
+const nodeTypes = {
+  custom: CustomNode,
+};
 
+export default function ReactFlowWorkflow({ steps, id }: ReactFlowWorkflowProps) {
   // Generate nodes and edges dynamically based on steps
   const { nodes, edges } = useMemo(() => {
     const totalCount = steps.length;
