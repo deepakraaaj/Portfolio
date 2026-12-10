@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Deepakraj B | Software Developer & Product Engineer",
+  title: "Deepakraj B | Software Engineer",
   description:
-    "Software Developer building product-based solutions, AI-enabled systems, and real-world automation workflows. Shipped RFID tracking for the Indian Army, AI crowd monitoring for Indian Railways, and NL2SQL agents for internal tooling.",
+    "Software Engineer at KritiLabs, Chennai. Led the ERPNext team for a 700-employee manufacturer, built an RFID system for a defence camp, wrote the backend for railway crowd monitoring at a major 2025 event, and now building a journey risk platform for a national fuel company's tanker fleet.",
   keywords: [
-    "Software Developer",
+    "Software Engineer",
     "Product Engineer",
     "AI Workflows",
     "LangGraph",
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     "Deepakraj B",
   ],
   openGraph: {
-    title: "Deepakraj B | Software Developer & Product Engineer",
+    title: "Deepakraj B | Software Engineer",
     description:
-      "Product-focused developer shipping AI-enabled systems, RFID tracking, and automation workflows end-to-end.",
+      "Software Engineer at KritiLabs, Chennai. ERPNext for a 700-employee manufacturer, RFID for a defence camp, railway crowd monitoring at a major 2025 event, and journey risk for a 26,000-truck fuel fleet.",
     type: "website",
   },
 };

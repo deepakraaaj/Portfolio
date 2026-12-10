@@ -1,33 +1,25 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
-import Summary from "@/components/sections/Summary";
-import Impact from "@/components/sections/Impact";
-import Skills from "@/components/sections/Skills";
-import Experience from "@/components/sections/Experience";
-import Projects from "@/components/sections/Projects";
-import ProductThinking from "@/components/sections/ProductThinking";
-import AiThinking from "@/components/sections/AiThinking";
+import Journey from "@/components/sections/Journey";
+import Skills from "@/components/sections/skills-variants/SkillsLedger";
+import HowIWork from "@/components/sections/HowIWork";
 import Certifications from "@/components/sections/Certifications";
-import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/Footer";
 
+// Reads oldest to newest: college, KritiLabs, each project in order, the current one last.
+// Then what that work built up (skills, approach) and how to get in touch.
 export default function Home() {
   return (
     <>
       <Navbar />
       <main className="grow">
         <Hero />
-        <Summary />
-        <Impact />
+        <Journey />
         <Skills />
-        <Experience />
-        <Projects />
-        <ProductThinking />
-        <AiThinking />
+        <HowIWork />
         <Certifications />
-        <Education />
         <Contact />
       </main>
       <Footer />

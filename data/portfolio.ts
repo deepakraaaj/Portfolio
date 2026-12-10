@@ -1,23 +1,11 @@
 export interface SkillGroup {
   category: string;
+  /** One line of shipped evidence, so the skills read as proof, not a list. */
+  proof: string;
+  /** The headline skills, shown emphasised. */
+  core: string[];
+  /** Supporting skills, shown quieter. */
   items: string[];
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  domain: string;
-  description: string;
-  contribution: string;
-  impact: string;
-  tags: string[];
-  workflow: string[];
-}
-
-export interface Metric {
-  value: number;
-  suffix: string;
-  label: string;
 }
 
 export interface Experience {
@@ -56,132 +44,59 @@ export interface Profile {
 
 export const profileData: Profile = {
   name: "Deepakraj B",
-  role: "Software Developer",
-  roles: [
-    "Software Developer",
-    "Product Engineer",
-    "AI Workflow Builder",
-    "Full-Stack Problem Solver",
-  ],
-  tagline: "I turn real operational problems into software people actually use — from RFID on an Army camp to AI agents that answer in plain language.",
-  recruiterNote: "A quick snapshot of my role, stack, and recent work.",
+  role: "Software Engineer",
+  roles: ["Software Engineer"],
+  tagline: "I go on-site, learn how the work actually runs, and turn messy operational problems into systems people use.",
+  recruiterNote: "Software Engineer at KritiLabs, Chennai, since July 2024. B.Tech CSE, SASTRA, 2020 to 2024.",
   location: "Chennai, Tamil Nadu",
   email: "deepakrajbm@zohomail.in",
   phone: "9500756675",
-  summary: "Software Developer with strong problem-solving ability and hands-on experience in product development, AI-enabled systems, automation workflows, and real-world business applications. Skilled at requirement understanding, system thinking, debugging, validation, and delivering practical solutions using Java, Python, React, Android, SQL, and modern engineering tools in a product-based company environment.",
+  summary: "Software Engineer at KritiLabs, Chennai, since July 2024. I led a small team that took ERPNext from scratch to go-live for a 700-employee, 4-unit manufacturer, built an RFID weapon-tracking system solo in under a week for a defence camp, and wrote backend services for crowd monitoring at 2 railway stations during a major 2025 event. I also built an NL2SQL assistant on LangGraph with SQLGlot guardrails, and I am now building a journey risk platform for a national fuel company's ~26,000 tank trucks. I work across Java, Python, React, Android and SQL.",
   github: "https://github.com/deepakraaaj/",
   linkedin: "https://www.linkedin.com/in/deepakraj-b-62a875201/"
 };
 
-export const impactMetrics: Metric[] = [
-  { value: 5, suffix: "", label: "Production systems shipped" },
-  { value: 2, suffix: "", label: "National-scale deployments" },
-  { value: 14, suffix: " days", label: "Fastest full-stack delivery" },
-  { value: 6, suffix: "+", label: "Domains delivered across" },
-];
-
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Technical Skills",
-    items: ["System Design", "Python", "JavaScript", "PostgreSQL", "MySQL", "REST APIs", "HTML", "CSS"]
+    category: "LLMs & NL2SQL",
+    proof: "Built an NL2SQL assistant in LangGraph over MySQL and PostgreSQL, with SQLGlot blocking DROP, DELETE and UPDATE.",
+    core: ["LangGraph", "NL2SQL", "LangChain"],
+    items: ["SQLGlot", "Pydantic", "FastMCP / MCP", "ChromaDB", "AWS Bedrock", "Redmine API"]
   },
   {
-    category: "Frameworks",
-    items: ["Spring Boot", "FastAPI", "LangGraph", "LangChain", "React", "Next.js", "Android", "Frappe", "ERPNext"]
+    category: "Backend & Databases",
+    proof: "Building the FastAPI risk service for a ~26,000-truck fuel fleet: each trip gets PROCEED, CAUTION or HOLD_REVIEW.",
+    core: ["Python", "FastAPI", "PostgreSQL"],
+    items: ["Java", "Spring Boot", "Django", "REST APIs", "WebSockets", "Webhooks", "MySQL", "Redis", "SQL"]
   },
   {
-    category: "Tools",
-    items: ["Git", "Docker", "Redis", "Redmine", "Postman", "AWS EC2"]
+    category: "ERPNext",
+    proof: "Led the small team that took ERPNext from scratch to go-live for a 700-employee, 4-unit manufacturer.",
+    core: ["ERPNext", "Frappe"],
+    items: ["Custom Doctypes", "BOMs & Work Orders", "Barcode Scanner Integration", "Requirement Gathering"]
   },
   {
-    category: "Others",
-    items: ["AI Product Development", "Agentic Workflows", "NL2SQL", "Requirement Analysis", "API Design", "Debugging"]
+    category: "Frontend & Mobile",
+    proof: "Replaced a defence camp's paper weapon ledger with a React dashboard and an offline Android RFID app, built solo in under a week.",
+    core: ["React", "TypeScript", "Android"],
+    items: ["JavaScript", "Next.js", "Tailwind CSS", "Leaflet.js", "Offline-First"]
+  },
+  {
+    category: "Cloud & Deployment",
+    proof: "Built backend services for a crowd monitoring system that ran at 2 railway stations during a major 2025 event.",
+    core: ["Docker", "AWS (EC2, S3)", "Linux"],
+    items: ["Nginx", "CI/CD", "Git", "Postman", "On-site Deployment"]
   }
 ];
 
 export const experienceData: Experience[] = [
   {
-    company: "Kritilabs Technologies Private Limited, Chennai",
-    role: "Software Developer",
+    company: "KritiLabs Technologies Private Limited, Chennai",
+    role: "Software Engineer",
     duration: "July 2024 – Present",
     description: "Worked on product development across AI-enabled systems, RFID tracking, video analytics, ERP workflows, and automation tools. Contributed to requirement understanding, workflow design, frontend and backend development, debugging, and delivery of practical real-world solutions."
   }
 ];
-
-export const projectsData: Project[] = [
-  {
-    id: "sentinel-kote",
-    title: "Sentinel Kote - Offline RFID-Based Weapon Inventory Tracking System",
-    domain: "Indian Army / Inventory Tracking / RFID",
-    description: "Built an offline RFID-based weapon inventory tracking system to replace manual ledger-based issue and return workflows. Gathered requirements directly from Army camp soldiers and delivered the Android app, React UI, and Java backend end-to-end within 2 weeks. Implemented guided UI walkthroughs for faster user onboarding.",
-    contribution: "End-to-end development of the Android app, React UI, and Java backend within 2 weeks after gathering direct requirements from Army camp soldiers.",
-    impact: "Replaced paper ledgers for a live Army camp — full stack shipped in 14 days.",
-    tags: ["RFID", "Android", "React", "Java Backend", "Offline System", "Inventory Tracking"],
-    workflow: ["Manual Ledger", "RFID Scan", "Offline App", "Inventory Log", "Audit Tracking"]
-  },
-  {
-    id: "crowd-monitoring",
-    title: "Crowd Monitoring - Indian Railways",
-    domain: "Indian Railways / AI Video Analytics / Crowd Monitoring",
-    description: "Worked on an AI video analytics-based crowd monitoring solution for Indian Railways, deployed at Naini and Prayagraj Chheoki railway stations. Supported real-time crowd visibility, monitoring workflows, and scalable operational tracking through the REMP platform.",
-    contribution: "Contributed to crowd visibility features, monitoring workflows, and operational tracking integrations.",
-    impact: "Deployed and running live at 2 Indian Railways stations.",
-    tags: ["AI Video Analytics", "Crowd Monitoring", "REMP Platform", "Dashboard", "Monitoring Workflows"],
-    workflow: ["CCTV Feed", "AI Video Analytics", "Crowd Monitoring", "Dashboard", "Operational Tracking"]
-  },
-  {
-    id: "i-kendrait",
-    title: "I-Kendrait - Vehicle Tracking and Smart Lock Management",
-    domain: "Fleet Operations / Vehicle Tracking / Smart Locking",
-    description: "Built responsive UI screens for vehicle tracking, trip history, alerts, and live API-based status updates. Integrated map-based tracking using React and Leaflet.js to improve fleet visibility and operational monitoring. Also worked on OTP-based smart lock operations, real-time lock status, remote control, and approval-based access flows.",
-    contribution: "Built responsive UI screens, integrated Leaflet.js maps, and developed OTP workflows and remote lock control flows.",
-    impact: "Real-time fleet visibility with OTP-secured remote lock control.",
-    tags: ["React", "Leaflet.js", "APIs", "Vehicle Tracking", "Smart Lock", "OTP Workflow"],
-    workflow: ["Vehicle Tracking", "Map View", "Trip History", "Alerts", "Smart Lock", "Approval Flow"]
-  },
-  {
-    id: "autosdlc",
-    title: "AutoSDLC - PRD to Epic, Stories, Tasks and Redmine Automation",
-    domain: "AI Automation / SDLC / Project Management",
-    description: "Built an automation system that converts PRDs into structured Epics, User Stories, and development Tasks. Integrated task creation with Redmine to move planning outputs directly into project execution workflows and reduce manual SDLC documentation effort.",
-    contribution: "Built the automated generation pipeline from PRDs to Redmine tasks.",
-    impact: "Turns a PRD into Epics, stories, and live Redmine tasks automatically.",
-    tags: ["AI Automation", "SDLC", "Redmine", "PRD", "Agile Workflow"],
-    workflow: ["PRD", "Epic", "User Stories", "Tasks", "Redmine"]
-  },
-  {
-    id: "ai-chat-voice",
-    title: "AI Chat and Voice Assistant for Organizational Data Access",
-    domain: "AI Workflow / NL2SQL / Internal Data Access",
-    description: "Created an advanced chat and voice assistant that simplifies data access across HR, Product, Cargo, and Asset Management systems. Worked on natural language interaction, workflow routing, database interaction, and structured response generation.",
-    contribution: "Implemented NL2SQL routing, LangGraph workflow routing, database query generation, and FastAPI backend integration.",
-    impact: "Plain-language and voice data access across 4 internal systems.",
-    tags: ["AI Workflows", "NL2SQL", "LangGraph", "FastAPI", "SQL", "Redis"],
-    workflow: ["User Query", "Intent Understanding", "Workflow Routing", "Data Access", "Response"]
-  }
-];
-
-export const productThinkingSteps = [
-  { step: 1, title: "Understand the real user problem" },
-  { step: 2, title: "Break the requirement into workflows" },
-  { step: 3, title: "Identify edge cases" },
-  { step: 4, title: "Design the system flow" },
-  { step: 5, title: "Build the working solution" },
-  { step: 6, title: "Validate and debug" },
-  { step: 7, title: "Improve based on real usage" }
-];
-
-export const aiEngineeringApproach = {
-  intro: "Building AI-enabled systems is not just about prompting. I focus on context design, workflow orchestration, validation, error handling, fallback flows, integration, and real-world usability.",
-  cards: [
-    { title: "Context Design", description: "Structuring dynamic context windows and prompt schemas for precise agent steering." },
-    { title: "Workflow Orchestration", description: "Building multi-agent state machines to handle complex decision trees." },
-    { title: "Validation", description: "Validating outputs programmatically to ensure adherence to data schemas and business rules." },
-    { title: "Error Handling", description: "Designing graceful degradation paths when LLM calls fail or hallucinate." },
-    { title: "Integration", description: "Connecting AI agents to databases, issue trackers like Redmine, and internal tools." },
-    { title: "Usability", description: "Ensuring AI features are reliable, fast, and seamlessly fit user daily workflows." }
-  ]
-};
 
 export const certificationsData: Certification[] = [
   { title: "Machine Learning" },
