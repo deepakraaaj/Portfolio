@@ -47,7 +47,7 @@ export const profileData: Profile = {
   role: "Software Engineer",
   roles: ["Software Engineer"],
   tagline: "I go on-site, learn how the work actually runs, and turn messy operational problems into systems people use.",
-  recruiterNote: "Software Engineer at KritiLabs, Chennai, since July 2024. B.Tech CSE, SASTRA, 2020 to 2024.",
+  recruiterNote: "Software Engineer at KritiLabs, a product company in Chennai, since July 2024. B.Tech CSE, SASTRA, 2020 to 2024.",
   location: "Chennai, Tamil Nadu",
   email: "deepakrajbm@zohomail.in",
   phone: "9500756675",
@@ -94,7 +94,7 @@ export const experienceData: Experience[] = [
     company: "KritiLabs Technologies Private Limited, Chennai",
     role: "Software Engineer",
     duration: "July 2024 – Present",
-    description: "Worked on product development across AI-enabled systems, RFID tracking, video analytics, ERP workflows, and automation tools. Contributed to requirement understanding, workflow design, frontend and backend development, debugging, and delivery of practical real-world solutions."
+    description: "KritiLabs is a product company building AI, IoT and security products for industry. I work on both sides: internal products and client projects, from requirements to on-site go-live."
   }
 ];
 

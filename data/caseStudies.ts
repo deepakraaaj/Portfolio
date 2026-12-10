@@ -2,8 +2,12 @@
  * Project case studies: how each problem was approached and solved.
  * Every fact here must trace to the resumes in ../HTML or to projectsData.
  */
+export type ProjectKind = "client" | "internal";
+
 export interface CaseStudy {
   id: string;
+  /** Client project (delivered for a customer) or internal product/tool at KritiLabs. */
+  kind: ProjectKind;
   title: string;
   /** Who it was for, described without naming the client, e.g. "Defence camp". */
   client: string;
@@ -32,6 +36,7 @@ export const caseStudies: CaseStudy[] = [
   // Chronological: oldest first, as confirmed by the owner (exact dates unknown).
   {
     id: "erpnext-manufacturing",
+    kind: "client",
     title: "ERPNext Implementation for a Manufacturer",
     client: "700-employee manufacturer, 4 units",
     role: "Team lead",
@@ -63,6 +68,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "rfid-weapon-tracking",
+    kind: "client",
     title: "RFID Weapon Tracking",
     client: "Defence camp",
     role: "Solo build",
@@ -93,6 +99,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "fleet-tracking-smart-lock",
+    kind: "client",
     title: "Fleet Tracking and Smart Locks",
     client: "Oil & gas tanker fleets",
     role: "Frontend",
@@ -116,6 +123,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "crowd-monitoring",
+    kind: "client",
     title: "Railway Crowd Monitoring",
     client: "National railway operator",
     role: "Backend",
@@ -138,6 +146,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "prd-to-tasks",
+    kind: "internal",
     title: "PRD-to-Tasks Automation",
     client: "Internal tooling",
     role: "Builder",
@@ -162,6 +171,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "ai-chat-voice",
+    kind: "internal",
     title: "AI Chat Assistant for Business Data (NL2SQL)",
     client: "Internal business teams",
     role: "Backend and AI workflow",
@@ -188,6 +198,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "journey-risk",
+    kind: "client",
     title: "Journey Risk Platform",
     client: "National fuel company",
     role: "Backend and risk model",

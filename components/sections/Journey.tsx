@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { caseStudies, type CaseStudy } from "@/data/caseStudies";
+import { caseStudies, type CaseStudy, type ProjectKind } from "@/data/caseStudies";
 import { educationData, experienceData } from "@/data/portfolio";
 import SectionHeading from "../SectionHeading";
 import Cube from "../illustrations/Cube";
@@ -19,6 +19,12 @@ const KNOWN_DATES: Record<string, string> = {
   "crowd-monitoring": "2025",
 };
 const NOW_ID = "journey-risk";
+
+type Filter = "all" | ProjectKind | "hobby";
+const KIND_LABEL: Record<ProjectKind, string> = {
+  client: "Client project",
+  internal: "Internal product",
+};
 
 /*
  * Geometry. Mobile: line on the left, content indented past it.
@@ -121,7 +127,7 @@ function CubeStop({ cube }: { cube: (typeof CUBES)[keyof typeof CUBES] }) {
         />
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
-            Off the clock
+            Problem solving · off the clock
           </p>
           <h3 className="mt-0.5 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             {cube.title}
@@ -315,7 +321,16 @@ function ProjectCard({ study }: { study: CaseStudy }) {
             : "border-zinc-200 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
         }`}
       >
-        <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <p
+          className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${
+            study.kind === "client"
+              ? "text-indigo-700 dark:text-indigo-300"
+              : "text-emerald-700 dark:text-emerald-400"
+          }`}
+        >
+          {KIND_LABEL[study.kind]}
+        </p>
+        <p className="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
           {[study.client, study.role, study.when].filter(Boolean).join(" · ")}
         </p>
         <h3
@@ -382,8 +397,14 @@ function ProjectCard({ study }: { study: CaseStudy }) {
 export default function Journey() {
   const edu = educationData[0];
   const job = experienceData[0];
-  // First sentence only: the milestone stays one line of context.
-  const jobLine = job ? job.description.split(/(?<=\.)\s/)[0] : undefined;
+  const [filter, setFilter] = useState<Filter>("all");
+  const show = (f: Filter) => filter === "all" || filter === f;
+  const filters: { id: Filter; label: string; count: number }[] = [
+    { id: "all", label: "All", count: caseStudies.length + Object.keys(CUBES).length },
+    { id: "client", label: "Client projects", count: caseStudies.filter((c) => c.kind === "client").length },
+    { id: "internal", label: "Internal products", count: caseStudies.filter((c) => c.kind === "internal").length },
+    { id: "hobby", label: "Problem solving", count: Object.keys(CUBES).length },
+  ];
 
   return (
     <section
@@ -394,17 +415,40 @@ export default function Journey() {
         <SectionHeading
           eyebrow="Journey"
           title="From SASTRA to today"
-          description="In the order it happened, oldest first: college, joining KritiLabs, then every project I worked on, ending with the one I am building now. The amber stops are the puzzle cubes I solved along the way."
+          description="Oldest first: college, joining KritiLabs, then every project in the order it happened. Each one is marked as a client project, an internal product, or problem solving off the clock. Use the filters to see just one kind."
         />
 
-        <div className="relative mt-12">
+        <div
+          role="group"
+          aria-label="Filter the timeline"
+          className="mt-8 flex flex-wrap gap-2"
+        >
+          {filters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+              className={`rounded-md border px-3 py-1.5 text-sm transition-colors ${focusRing} ${
+                filter === f.id
+                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+                  : "border-zinc-300 text-zinc-700 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500"
+              }`}
+            >
+              {f.label}
+              <span className="ml-1.5 font-mono text-xs opacity-60">{f.count}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="relative mt-10">
           {/* The line itself, centred on the 12px marker column. */}
           <span
             aria-hidden="true"
             className="absolute top-2 bottom-8 left-[5.5px] md:left-[calc(7rem+5.5px)] w-px bg-zinc-300 dark:bg-zinc-700"
           />
           <ol className="relative space-y-10 sm:space-y-12">
-            <CubeStop cube={CUBES.first} />
+            {show("hobby") && <CubeStop cube={CUBES.first} />}
 
             {edu && (
               <Milestone
@@ -414,22 +458,24 @@ export default function Journey() {
               />
             )}
 
-            <CubeStop cube={CUBES.fourByFour} />
+            {show("hobby") && <CubeStop cube={CUBES.fourByFour} />}
 
             {job && (
               <Milestone
                 date="Jul 2024"
                 title="Joined KritiLabs, Chennai"
                 meta={job.role}
-                body={jobLine}
+                body={job.description}
               />
             )}
 
             {caseStudies.map((study) => (
               <React.Fragment key={study.id}>
-                <ProjectCard study={study} />
+                {show(study.kind) && <ProjectCard study={study} />}
                 {/* Mirror cube: 2025, after the 2025 crowd monitoring project. */}
-                {study.id === "crowd-monitoring" && <CubeStop cube={CUBES.mirror} />}
+                {study.id === "crowd-monitoring" && show("hobby") && (
+                  <CubeStop cube={CUBES.mirror} />
+                )}
               </React.Fragment>
             ))}
           </ol>
