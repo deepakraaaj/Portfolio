@@ -51,7 +51,7 @@ export const profileData: Profile = {
   location: "Chennai, Tamil Nadu",
   email: "deepakrajbm@zohomail.in",
   phone: "9500756675",
-  summary: "Software Engineer at KritiLabs, Chennai, since July 2024. I led a small team that took ERPNext from scratch to go-live for a 700-employee, 4-unit manufacturer, built an RFID weapon-tracking system solo in under a week for a defence camp, and wrote backend services for crowd monitoring at 2 railway stations during a major 2025 event. I also built an NL2SQL assistant on LangGraph with SQLGlot guardrails, and I am now building a journey risk platform for a national fuel company's ~26,000 tank trucks. I work across Java, Python, React, Android and SQL.",
+  summary: "Software Engineer at KritiLabs, Chennai, since July 2024. I led a small team that took ERPNext from scratch to go-live for a 700-employee, 4-unit manufacturer, built an RFID weapon-tracking pilot solo in under a week for a defence camp, and wrote backend services for a crowd monitoring pilot at 2 railway stations during a major 2025 event. I also built an NL2SQL assistant on LangGraph with SQLGlot guardrails, and I am now building a journey risk platform for a national fuel company's ~26,000 tank trucks. I work across Java, Python, React, Android and SQL.",
   github: "https://github.com/deepakraaaj/",
   linkedin: "https://www.linkedin.com/in/deepakraj-b-62a875201/"
 };
@@ -77,13 +77,13 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: "Frontend & Mobile",
-    proof: "Replaced a defence camp's paper weapon ledger with a React dashboard and an offline Android RFID app, built solo in under a week.",
+    proof: "Built a pilot to replace a defence camp's paper weapon ledger: a React dashboard and an offline Android RFID app, solo in under a week.",
     core: ["React", "TypeScript", "Android"],
     items: ["JavaScript", "Next.js", "Tailwind CSS", "Leaflet.js", "Offline-First"]
   },
   {
     category: "Cloud & Deployment",
-    proof: "Built backend services for a crowd monitoring system that ran at 2 railway stations during a major 2025 event.",
+    proof: "Built backend services for a crowd monitoring pilot at 2 railway stations during a major 2025 event.",
     core: ["Docker", "AWS (EC2, S3)", "Linux"],
     items: ["Nginx", "CI/CD", "Git", "Postman", "On-site Deployment"]
   }

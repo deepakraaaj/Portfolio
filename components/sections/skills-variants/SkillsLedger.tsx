@@ -64,7 +64,7 @@ export default function SkillsLedger() {
         <SectionHeading
           eyebrow="Toolkit"
           title="Stack, with receipts"
-          description="Each line is a capability, the tools behind it, and the project where it shipped."
+          description="Each line is a capability, the tools behind it, and the project where I used it."
         />
 
         <motion.dl

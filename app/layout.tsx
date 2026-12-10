@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Deepakraj B | Software Engineer",
   description:
-    "Software Engineer at KritiLabs, Chennai. Led the ERPNext team for a 700-employee manufacturer, built an RFID system for a defence camp, wrote the backend for railway crowd monitoring at a major 2025 event, and now building a journey risk platform for a national fuel company's tanker fleet.",
+    "Software Engineer at KritiLabs, Chennai. Led the ERPNext team for a 700-employee manufacturer, built an RFID pilot for a defence camp, wrote the backend for a railway crowd monitoring pilot at a major 2025 event, and now building a journey risk platform for a national fuel company's tanker fleet.",
   keywords: [
     "Software Engineer",
     "Product Engineer",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Deepakraj B | Software Engineer",
     description:
-      "Software Engineer at KritiLabs, Chennai. ERPNext for a 700-employee manufacturer, RFID for a defence camp, railway crowd monitoring at a major 2025 event, and journey risk for a 26,000-truck fuel fleet.",
+      "Software Engineer at KritiLabs, Chennai. ERPNext for a 700-employee manufacturer, an RFID pilot for a defence camp, a railway crowd monitoring pilot at a major 2025 event, and journey risk for a 26,000-truck fuel fleet.",
     type: "website",
   },
 };

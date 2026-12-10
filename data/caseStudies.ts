@@ -2,7 +2,7 @@
  * Project case studies: how each problem was approached and solved.
  * Every fact here must trace to the resumes in ../HTML or to projectsData.
  */
-export type ProjectKind = "client" | "internal";
+export type ProjectKind = "client" | "internal" | "github";
 
 export interface CaseStudy {
   id: string;
@@ -30,6 +30,10 @@ export interface CaseStudy {
   stack: string[];
   /** Short flow of the system, e.g. ["RFID scan", "Offline app", "Audit log"]. */
   flow: string[];
+  /** Optional date shown on the timeline, e.g. "Mar 2026". */
+  dateLabel?: string;
+  /** Optional external links, e.g. source code and live demo. */
+  links?: { label: string; href: string }[];
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -72,8 +76,8 @@ export const caseStudies: CaseStudy[] = [
     title: "RFID Weapon Tracking",
     client: "Defence camp",
     role: "Solo build",
-    when: "Deployed on-site",
-    headline: "Replaced a defence camp's paper weapon ledger with RFID, built solo in under a week.",
+    when: "Pilot",
+    headline: "An RFID pilot to replace a defence camp's paper weapon ledger, built solo in under a week.",
     problem:
       "Weapon check-in and check-out at a defence camp was recorded in paper ledgers.",
     approach: [
@@ -87,11 +91,11 @@ export const caseStudies: CaseStudy[] = [
       "Java backend with REST APIs behind both clients."
     ],
     outcome: [
-      "Deployed on-site at the camp, replacing the paper ledger for weapon check-in and check-out.",
+      "Ran as a pilot at the camp for weapon check-in and check-out, as a replacement for the paper ledger.",
       "Received appreciation from the camp's commanding officer."
     ],
     stats: [
-      { value: "< 1 week", label: "build to on-site delivery" },
+      { value: "< 1 week", label: "from start to pilot" },
       { value: "1", label: "developer, full stack" }
     ],
     stack: ["React", "Android", "Java", "REST APIs", "RFID"],
@@ -127,8 +131,8 @@ export const caseStudies: CaseStudy[] = [
     title: "Railway Crowd Monitoring",
     client: "National railway operator",
     role: "Backend",
-    when: "2025",
-    headline: "Backend for crowd monitoring at two railway stations during a major 2025 event.",
+    when: "Pilot, 2025",
+    headline: "Backend for a crowd monitoring pilot at two railway stations during a major 2025 event.",
     problem:
       "Station staff at two busy railway stations needed to see crowd levels and manage passenger flow during a major 2025 event.",
     approach: [
@@ -139,7 +143,7 @@ export const caseStudies: CaseStudy[] = [
       "Backend services for the crowd monitoring system.",
       "Crowd visibility features and monitoring workflows for station staff."
     ],
-    outcome: ["Deployed at two railway stations during a major 2025 event."],
+    outcome: ["Ran as a pilot at two railway stations during a major 2025 event."],
     stats: [{ value: "2", label: "railway stations" }],
     stack: ["Python", "Video Analytics", "REST APIs"],
     flow: ["CCTV feed", "Video analytics", "Crowd levels", "Dashboard", "Station staff"]

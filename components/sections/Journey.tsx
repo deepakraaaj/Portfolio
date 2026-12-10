@@ -5,8 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { caseStudies, type CaseStudy, type ProjectKind } from "@/data/caseStudies";
 import { educationData, experienceData } from "@/data/portfolio";
+import { githubProjects } from "@/data/githubProjects";
 import SectionHeading from "../SectionHeading";
-import Cube from "../illustrations/Cube";
+import Cube3D from "../illustrations/Cube3D";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 dark:focus-visible:outline-indigo-400";
@@ -24,7 +25,50 @@ type Filter = "all" | ProjectKind | "hobby";
 const KIND_LABEL: Record<ProjectKind, string> = {
   client: "Client project",
   internal: "Internal product",
+  github: "Problem solving · GitHub",
 };
+const KIND_COLOR: Record<ProjectKind, string> = {
+  client: "text-indigo-700 dark:text-indigo-300",
+  internal: "text-emerald-700 dark:text-emerald-400",
+  github: "text-sky-700 dark:text-sky-400",
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Personal GitHub projects, shaped like case studies so they share the card. */
+const GITHUB_STUDIES: CaseStudy[] = githubProjects.map((g) => {
+  const [y, m] = g.started.split("-");
+  const dateLabel = `${MONTHS[Number(m) - 1]} ${y}`;
+  return {
+    id: g.id,
+    kind: "github",
+    title: g.title,
+    client: "Personal project",
+    role: "Built end to end",
+    when: `Started ${dateLabel}`,
+    headline: g.headline,
+    problem: g.problem,
+    approach: g.approach,
+    solution: g.solution,
+    outcome: [],
+    stats: [],
+    stack: g.stack,
+    flow: g.flow,
+    dateLabel,
+    links: [
+      { label: "Code on GitHub", href: g.repo },
+      ...(g.live ? [{ label: "Live demo", href: g.live }] : []),
+    ],
+  };
+});
+
+/** Dated personal projects (2026) come after the last undated work project, before the current one. */
+const TIMELINE: CaseStudy[] = (() => {
+  const nowIdx = caseStudies.findIndex((c) => c.id === NOW_ID);
+  const before = nowIdx === -1 ? caseStudies : caseStudies.slice(0, nowIdx);
+  const after = nowIdx === -1 ? [] : caseStudies.slice(nowIdx);
+  return [...before, ...GITHUB_STUDIES, ...after];
+})();
 
 /*
  * Geometry. Mobile: line on the left, content indented past it.
@@ -120,14 +164,14 @@ function CubeStop({ cube }: { cube: (typeof CUBES)[keyof typeof CUBES] }) {
       <Marker kind="cube" top="top-[0.35rem]" />
       <DateLabel>{cube.date}</DateLabel>
       <div className="flex items-center gap-4 sm:gap-5">
-        <Cube
+        <Cube3D
           variant={cube.variant}
           title={`${cube.variant === "mirror" ? "Mirror" : cube.variant} cube, solved`}
-          className="h-16 w-16 sm:h-20 sm:w-20 shrink-0 drop-shadow-sm"
+          className="h-20 w-20 sm:h-28 sm:w-28 shrink-0 drop-shadow-sm"
         />
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
-            Problem solving · off the clock
+            Hobby · off the clock
           </p>
           <h3 className="mt-0.5 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             {cube.title}
@@ -296,7 +340,7 @@ function ProjectCard({ study }: { study: CaseStudy }) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   const isNow = study.id === NOW_ID;
-  const date = isNow ? "Now" : KNOWN_DATES[study.id];
+  const date = isNow ? "Now" : (KNOWN_DATES[study.id] ?? study.dateLabel);
   const titleId = `journey-${study.id}-title`;
   const panelId = `journey-${study.id}-details`;
 
@@ -322,11 +366,7 @@ function ProjectCard({ study }: { study: CaseStudy }) {
         }`}
       >
         <p
-          className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${
-            study.kind === "client"
-              ? "text-indigo-700 dark:text-indigo-300"
-              : "text-emerald-700 dark:text-emerald-400"
-          }`}
+          className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${KIND_COLOR[study.kind]}`}
         >
           {KIND_LABEL[study.kind]}
         </p>
@@ -349,6 +389,23 @@ function ProjectCard({ study }: { study: CaseStudy }) {
           <p className="mt-5 font-mono text-xs leading-relaxed text-zinc-500">
             <span className="sr-only">Built with: </span>
             {study.stack.join(" / ")}
+          </p>
+        )}
+
+        {study.links && study.links.length > 0 && (
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {study.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`font-medium text-zinc-800 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-600 dark:text-zinc-200 dark:decoration-zinc-600 dark:hover:decoration-zinc-300 rounded-sm ${focusRing}`}
+              >
+                {l.label}
+                <span className="sr-only"> for {study.title} (opens in a new tab)</span>
+              </a>
+            ))}
           </p>
         )}
 
@@ -400,10 +457,11 @@ export default function Journey() {
   const [filter, setFilter] = useState<Filter>("all");
   const show = (f: Filter) => filter === "all" || filter === f;
   const filters: { id: Filter; label: string; count: number }[] = [
-    { id: "all", label: "All", count: caseStudies.length + Object.keys(CUBES).length },
+    { id: "all", label: "All", count: TIMELINE.length + Object.keys(CUBES).length },
     { id: "client", label: "Client projects", count: caseStudies.filter((c) => c.kind === "client").length },
     { id: "internal", label: "Internal products", count: caseStudies.filter((c) => c.kind === "internal").length },
-    { id: "hobby", label: "Problem solving", count: Object.keys(CUBES).length },
+    { id: "github", label: "Problem solving", count: GITHUB_STUDIES.length },
+    { id: "hobby", label: "Hobby", count: Object.keys(CUBES).length },
   ];
 
   return (
@@ -415,7 +473,7 @@ export default function Journey() {
         <SectionHeading
           eyebrow="Journey"
           title="From SASTRA to today"
-          description="Oldest first: college, joining KritiLabs, then every project in the order it happened. Each one is marked as a client project, an internal product, or problem solving off the clock. Use the filters to see just one kind."
+          description="Oldest first: college, joining KritiLabs, then every project in the order it happened. Each one is marked: client projects and internal products at KritiLabs, problem solving (my own GitHub projects, built end to end), and hobby. Use the filters to see just one kind."
         />
 
         <div
@@ -469,7 +527,7 @@ export default function Journey() {
               />
             )}
 
-            {caseStudies.map((study) => (
+            {TIMELINE.map((study) => (
               <React.Fragment key={study.id}>
                 {show(study.kind) && <ProjectCard study={study} />}
                 {/* Mirror cube: 2025, after the 2025 crowd monitoring project. */}

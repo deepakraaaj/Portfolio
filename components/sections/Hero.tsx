@@ -48,12 +48,12 @@ const proof = [
   {
     figure: "<1",
     unit: "week",
-    detail: "to build RFID weapon tracking solo for a defence camp, deployed on-site",
+    detail: "to build an RFID weapon-tracking pilot solo for a defence camp",
   },
   {
     figure: "2",
     unit: "stations",
-    detail: "railway stations ran my crowd monitoring backend during a major 2025 event",
+    detail: "in the railway crowd monitoring pilot I built the backend for, during a major 2025 event",
   },
   {
     figure: "26,000",
@@ -86,7 +86,7 @@ export default function Hero() {
             {...enter(0)}
             className="max-w-[18ch] text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.035em] text-balance text-zinc-900 dark:text-zinc-50 sm:text-5xl md:text-6xl lg:text-[4.5rem]"
           >
-            I&rsquo;ve shipped software to a defence camp, a national railway network and a factory floor.
+            I&rsquo;ve built software for a defence camp, railway stations and a factory floor.
           </motion.p>
 
           {/* Name and title: secondary to the headline, but unmistakable. */}
