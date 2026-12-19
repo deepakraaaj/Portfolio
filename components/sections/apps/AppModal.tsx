@@ -158,14 +158,26 @@ export default function AppModal({ app, onClose }: AppModalProps) {
             {/* Screenshot, or the product's mark on its own colour */}
             <div className="px-5 sm:px-8">
               {app.screenshot ? (
-                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950">
+                <div
+                  className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950"
+                  style={{ backgroundImage: `radial-gradient(ellipse at center, ${app.accent}33, transparent 70%)` }}
+                >
                   <Image
                     src={app.screenshot}
                     alt={`${app.name} screenshot`}
                     fill
                     sizes="(min-width: 640px) 704px, 100vw"
-                    className="object-cover object-top"
+                    className={`object-contain drop-shadow-xl ${app.screenshotDark ? "dark:hidden" : ""}`}
                   />
+                  {app.screenshotDark && (
+                    <Image
+                      src={app.screenshotDark}
+                      alt={`${app.name} screenshot`}
+                      fill
+                      sizes="(min-width: 640px) 704px, 100vw"
+                      className="hidden object-contain drop-shadow-xl dark:block"
+                    />
+                  )}
                 </div>
               ) : (
                 <div

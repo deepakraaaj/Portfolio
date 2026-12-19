@@ -103,7 +103,7 @@ body {
   opacity: 0.12;
 }
 .app-tile__chip {
-  color: color-mix(in srgb, var(--accent) 75%, #18181b);
+  color: color-mix(in srgb, var(--accent) 45%, #18181b);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .dark .app-tile__chip {

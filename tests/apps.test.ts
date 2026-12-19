@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
@@ -15,6 +17,10 @@ describe("apps catalog", () => {
     expect(apps.find((a) => a.id === "thodari")!.name).toBe("Thodari");
     expect(apps.find((a) => a.id === "soundcraft")!.name).toBe("SoundCraft Studio");
     expect(apps.find((a) => a.id === "specarc")!.name).toBe("SpecArc");
+  });
+  it("points every screenshot and logo at a file under public/", () => {
+    const paths = apps.flatMap((a) => [a.screenshot, a.screenshotDark, a.logo]).filter((p): p is string => !!p);
+    for (const p of paths) expect(existsSync(join(process.cwd(), "public", p)), p).toBe(true);
   });
   it("has valid accents", () => {
     expect(apps.every((a) => /^#[0-9a-f]{6}$/i.test(a.accent))).toBe(true);

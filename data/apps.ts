@@ -13,7 +13,8 @@ export interface AppProduct {
   watermark: WatermarkIcon;
   live?: string;
   source?: string; // only for public repos
-  screenshot?: string; // "/apps/<id>.png"
+  screenshot?: string; // "/apps/<id>.png" (light, or the only one)
+  screenshotDark?: string; // "/apps/<id>-dark.png", shown in dark mode when present
   logo?: string; // "/apps/logos/<id>.svg|png"
   accent: string; // sampled from the real logo where there is one
   why: string;
@@ -35,7 +36,7 @@ export const apps: AppProduct[] = [
     watermark: "hourglass",
     live: "https://syncatch.vercel.app/",
     source: gh("SynCatch"),
-    accent: "#FD8801",
+    accent: "#82E7DC",
     logo: "/apps/logos/syncatch.svg",
     screenshot: "/apps/syncatch.png",
     why: "Most productivity tools are built to capture everything, which makes it hard to stay on the one task that matters.",
@@ -84,6 +85,7 @@ export const apps: AppProduct[] = [
     accent: "#81B64C",
     logo: "/apps/logos/knightscope.svg",
     screenshot: "/apps/knightscope.png",
+    screenshotDark: "/apps/knightscope-dark.png",
     why: "Every game teaches you something, but it is hard to spot the mistakes you keep repeating.",
     how: [
       "Reviews your finished games with Stockfish on your own device.",
@@ -107,6 +109,7 @@ export const apps: AppProduct[] = [
     accent: "#A855F7",
     logo: "/apps/logos/raceum.svg",
     screenshot: "/apps/raceum.png",
+    screenshotDark: "/apps/raceum-dark.png",
     why: "Tailoring a resume to each job is slow, and old versions get lost.",
     how: [
       "Keeps a version history of every resume.",
@@ -166,6 +169,7 @@ export const apps: AppProduct[] = [
     accent: "#7FE0C8",
     logo: "/apps/logos/anchor.svg",
     screenshot: "/apps/anchor.png",
+    screenshotDark: "/apps/anchor-dark.png",
     why: "In a craving or overdose scare, people cannot search or read long pages, and existing resources are long and text-heavy.",
     how: [
       "Zero-typing flows: tap a situation and intensity, speak, or take a photo.",
@@ -242,6 +246,7 @@ export const apps: AppProduct[] = [
     watermark: "clipboard",
     source: gh("stash"),
     accent: "#a855f7",
+    screenshot: "/apps/stash.png",
     why: "Linux has no built-in clipboard history like the Windows Win+V popup.",
     how: [
       "An instant Super+V popup with your recent text and images.",
