@@ -1,28 +1,36 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { apps, filterApps, type AppCategory } from "@/data/apps";
 import SectionHeading from "../../SectionHeading";
 import AppTile from "./AppTile";
+import AppModal from "./AppModal";
 
 type Chip = "All" | AppCategory;
 const CHIPS: Chip[] = ["All", "Mobile", "Web", "Desktop", "AI"];
 
 export default function Apps() {
   const [chip, setChip] = useState<Chip>("All");
-  // Task 8 renders the detail popup for this id.
   const [openId, setOpenId] = useState<string | null>(null);
+  const openApp = apps.find((a) => a.id === openId);
+  const closeModal = useCallback(() => setOpenId(null), []);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const visible = filterApps(apps, chip);
 
-  // Arrow keys move between chips, as the ARIA tabs pattern expects.
+  // Arrow, Home and End keys move between chips, as the ARIA tabs pattern expects.
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
-    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!step) return;
+    const last = CHIPS.length - 1;
+    const targets: Record<string, number> = {
+      ArrowRight: i === last ? 0 : i + 1,
+      ArrowLeft: i === 0 ? last : i - 1,
+      Home: 0,
+      End: last,
+    };
+    if (!Object.hasOwn(targets, e.key)) return;
     e.preventDefault();
-    const next = (i + step + CHIPS.length) % CHIPS.length;
+    const next = targets[e.key];
     setChip(CHIPS[next]);
     tabRefs.current[next]?.focus();
   };
@@ -32,7 +40,6 @@ export default function Apps() {
       <section
         id="apps"
         aria-labelledby="apps-heading"
-        data-open-id={openId ?? undefined}
         className="relative w-full overflow-hidden bg-white py-16 transition-colors duration-300 dark:bg-zinc-950 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -75,7 +82,7 @@ export default function Apps() {
                     {c}
                     <span
                       className={`tabular-nums text-xs ${
-                        active ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-400 dark:text-zinc-500"
+                        active ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-500 dark:text-zinc-400"
                       }`}
                     >
                       {count}
@@ -100,6 +107,8 @@ export default function Apps() {
           </div>
         </div>
       </section>
+
+      <AnimatePresence>{openApp && <AppModal key={openApp.id} app={openApp} onClose={closeModal} />}</AnimatePresence>
     </MotionConfig>
   );
 }

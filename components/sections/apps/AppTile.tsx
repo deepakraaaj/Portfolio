@@ -40,7 +40,7 @@ export function AppLogo({ app, size = 40 }: { app: AppProduct; size?: number }) 
   );
 }
 
-function LiveBadge() {
+export function LiveBadge() {
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-600/20 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
       <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -55,6 +55,7 @@ function LiveBadge() {
 export default function AppTile({ app, index, onOpen, ref }: AppTileProps) {
   const reduce = useReducedMotion();
   const big = app.flagship;
+  const delay = reduce ? 0 : Math.min(index, 10) * 0.05;
 
   // The glow follows the pointer through CSS variables, so moving it never re-renders React.
   const onPointerMove = reduce
@@ -70,6 +71,8 @@ export default function AppTile({ app, index, onOpen, ref }: AppTileProps) {
       ref={ref}
       type="button"
       layoutId={"app-" + app.id}
+      aria-haspopup="dialog"
+      aria-label={`${app.name}, ${app.pitch}`}
       onClick={() => onOpen(app.id)}
       onPointerMove={onPointerMove}
       initial={{ opacity: 0, y: reduce ? 0 : 18 }}
@@ -77,11 +80,11 @@ export default function AppTile({ app, index, onOpen, ref }: AppTileProps) {
       viewport={{ once: true, margin: "0px 0px -60px 0px" }}
       exit={{ opacity: 0, scale: reduce ? 1 : 0.96, transition: { duration: 0.18 } }}
       transition={{
-        opacity: { duration: 0.45, delay: Math.min(index, 10) * 0.05 },
-        y: { duration: 0.55, delay: Math.min(index, 10) * 0.05, ease: [0.22, 1, 0.36, 1] },
+        opacity: { duration: 0.45, delay },
+        y: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
         layout: { type: "spring", stiffness: 380, damping: 34 },
       }}
-      style={{ "--accent": app.accent } as React.CSSProperties}
+      style={{ "--accent": app.accent, borderRadius: 16 } as React.CSSProperties}
       className={`app-tile group relative isolate flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-left shadow-[0_1px_2px_rgba(24,24,27,0.04)] transition-[border-color,box-shadow,translate] duration-300 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 motion-safe:hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none dark:focus-visible:outline-indigo-400 ${
         big
           ? "min-h-[19rem] p-6 sm:col-span-2 sm:p-7 lg:row-span-2 lg:min-h-0"
@@ -137,7 +140,7 @@ export default function AppTile({ app, index, onOpen, ref }: AppTileProps) {
       )}
 
       {big && app.stack.length > 0 && (
-        <span className="mt-4 block text-xs text-zinc-500 dark:text-zinc-500">
+        <span className="mt-4 block text-xs text-zinc-500 dark:text-zinc-400">
           Built with{" "}
           <span className="text-zinc-700 dark:text-zinc-300">{app.stack.join(", ")}</span>
         </span>

@@ -119,3 +119,101 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 100% 0%, #000, transparent 70%);
   mask-image: radial-gradient(ellipse 70% 60% at 100% 0%, #000, transparent 70%);
 }
+
+/* App detail popup. --accent comes from the product. */
+.app-modal__glow {
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%);
+}
+.dark .app-modal__glow {
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
+}
+.app-modal__mark {
+  color: var(--accent);
+  opacity: 0.09;
+}
+.dark .app-modal__mark {
+  opacity: 0.12;
+}
+.app-modal__panel {
+  border-color: color-mix(in srgb, var(--accent) 22%, #e4e4e7);
+  background:
+    radial-gradient(60% 90% at 50% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 75%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, #ffffff), color-mix(in srgb, var(--accent) 4%, #fafafa));
+}
+.dark .app-modal__panel {
+  border-color: color-mix(in srgb, var(--accent) 22%, #27272a);
+  background:
+    radial-gradient(60% 90% at 50% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 75%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, #18181b), #09090b);
+}
+.app-modal__grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 75% at 50% 50%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 65% 75% at 50% 50%, #000, transparent 75%);
+  opacity: 0.6;
+}
+.app-modal__ring {
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.app-modal__ring:nth-of-type(3) {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.app-modal__medallion {
+  color: #ffffff;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #18181b));
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent),
+    0 24px 48px -16px color-mix(in srgb, var(--accent) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.modal-block {
+  background: #fafafa;
+  border: 1px solid #f0f0f2;
+}
+.dark .modal-block {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: #27272a;
+}
+.modal-block-icon {
+  color: color-mix(in srgb, var(--accent) 70%, #18181b);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.dark .modal-block-icon {
+  color: color-mix(in srgb, var(--accent) 65%, #ffffff);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.modal-bullet {
+  background: var(--accent);
+}
+.get-it {
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.09), rgba(99, 102, 241, 0.02));
+}
+.dark .get-it {
+  border-color: rgba(129, 140, 248, 0.3);
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.16), rgba(99, 102, 241, 0.03));
+}
+.get-it .modal-block-icon {
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.12);
+}
+.dark .get-it .modal-block-icon {
+  color: #a5b4fc;
+  background: rgba(129, 140, 248, 0.16);
+}
+.gate-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+.dark .gate-card {
+  background: #18181b;
+  border-color: #3f3f46;
+}
+.gate-card--ready {
+  border-color: rgba(16, 185, 129, 0.35);
+}
