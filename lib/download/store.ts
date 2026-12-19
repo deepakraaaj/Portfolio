@@ -15,6 +15,7 @@ const MAX_TRIES = 5;
 const RATE_WINDOW = 3600;
 const EMAIL_LIMIT = 3;
 const IP_LIMIT = 10;
+const VERIFY_IP_LIMIT = 20;
 const DL_TTL = 86400;
 const DL_COUNT = 3;
 
@@ -30,6 +31,10 @@ export async function allowRequest(kv: KV, email: string, ip: string): Promise<b
   const emailOk = await hit(kv, `rl:email:${normEmail(email)}`, EMAIL_LIMIT);
   const ipOk = await hit(kv, `rl:ip:${ip}`, IP_LIMIT);
   return emailOk && ipOk;
+}
+
+export async function allowVerify(kv: KV, ip: string): Promise<boolean> {
+  return hit(kv, `rl:verify:ip:${ip}`, VERIFY_IP_LIMIT);
 }
 
 export async function issueCode(kv: KV, pid: string, email: string, name: string): Promise<string> {

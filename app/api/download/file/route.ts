@@ -17,6 +17,12 @@ function page(status: number, title: string, message: string): Response {
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", ...noStore } });
 }
 
+// Next auto-answers HEAD by running GET, which would spend a download (link
+// previewers and scanners send HEAD). Answer it here with no side effects.
+export function HEAD(): Response {
+  return new Response(null, { status: 405, headers: { Allow: "GET", ...noStore } });
+}
+
 export async function GET(req: Request): Promise<Response> {
   let deps: Deps;
   try {

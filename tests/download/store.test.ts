@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { MemoryKv } from "../fakes/memoryKv";
 import {
   allowRequest,
+  allowVerify,
   checkCode,
   consumeDownload,
   grantDownloads,
@@ -34,6 +35,21 @@ describe("allowRequest", () => {
     expect(await allowRequest(kv, "a@b.com", "1.1.1.1")).toBe(false);
     kv.advance(3601_000);
     expect(await allowRequest(kv, "a@b.com", "1.1.1.1")).toBe(true);
+  });
+});
+
+describe("allowVerify", () => {
+  it("allows 20 verifies per IP per hour, then blocks until the window ends", async () => {
+    for (let i = 0; i < 20; i++) expect(await allowVerify(kv, "5.5.5.5")).toBe(true);
+    expect(await allowVerify(kv, "5.5.5.5")).toBe(false);
+    expect(await allowVerify(kv, "6.6.6.6")).toBe(true);
+    kv.advance(3601_000);
+    expect(await allowVerify(kv, "5.5.5.5")).toBe(true);
+  });
+  it("does not share a counter with the request limit", async () => {
+    for (let i = 0; i < 10; i++) await allowRequest(kv, `u${i}@x.com`, "9.9.9.9");
+    expect(await allowRequest(kv, "u10@x.com", "9.9.9.9")).toBe(false);
+    expect(await allowVerify(kv, "9.9.9.9")).toBe(true);
   });
 });
 

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { getDeps, type Deps } from "@/lib/download/deps";
-import { checkCode, grantDownloads, normEmail } from "@/lib/download/store";
+import { allowVerify, checkCode, grantDownloads, normEmail } from "@/lib/download/store";
 import { createToken } from "@/lib/download/token";
 import { linkEmail, ownerEmail } from "@/lib/download/mailer";
-import { downloadable, fileUrl, json, misconfigured, errName, readJson, validEmail } from "@/lib/download/http";
+import { clientIp, downloadable, fileUrl, json, misconfigured, errName, readJson, validEmail } from "@/lib/download/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,6 +16,8 @@ export async function POST(req: Request): Promise<Response> {
     console.error("download/verify: server misconfigured");
     return misconfigured();
   }
+
+  if (!(await allowVerify(deps.kv, clientIp(req)))) return json({ error: "rate_limited" }, 429);
 
   const body = await readJson(req);
   const product = downloadable(body?.productId);

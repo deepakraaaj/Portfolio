@@ -6,7 +6,7 @@ import { __setDeps, getDeps, type Deps } from "@/lib/download/deps";
 import { AssetUnavailable } from "@/lib/download/github";
 import { POST as requestPOST } from "@/app/api/download/request/route";
 import { POST as verifyPOST } from "@/app/api/download/verify/route";
-import { GET as fileGET } from "@/app/api/download/file/route";
+import { GET as fileGET, HEAD as fileHEAD } from "@/app/api/download/file/route";
 
 const SIGNED = "https://signed.example/f";
 const BASE = "https://site.test";
@@ -61,7 +61,8 @@ const post = (path: string, body: unknown, ip = "1.2.3.4") =>
 
 const doRequest = async (body: unknown, ip?: string) =>
   record(await requestPOST(post("/api/download/request", body, ip)));
-const doVerify = async (body: unknown) => record(await verifyPOST(post("/api/download/verify", body)));
+const doVerify = async (body: unknown, ip?: string) =>
+  record(await verifyPOST(post("/api/download/verify", body, ip)));
 const doFile = async (url: string) => record(await fileGET(new Request(new URL(url, BASE))));
 
 const codeFrom = (m: Msg) => m.text.match(/\b(\d{6})\b/)![1];
@@ -182,6 +183,17 @@ describe("verify", () => {
     expect(await res.json()).toEqual({ error: "expired" });
   });
 
+  it("21st verify from one IP within an hour -> 429 rate_limited", async () => {
+    for (let i = 0; i < 20; i++)
+      expect((await doVerify({ productId: "syncatch", email: `u${i}@b.com`, code: "123456" }, "7.7.7.7")).status).toBe(400);
+    const res = await doVerify({ productId: "syncatch", email: "u20@b.com", code: "123456" }, "7.7.7.7");
+    expect(res.status).toBe(429);
+    expect(await res.json()).toEqual({ error: "rate_limited" });
+    expect((await doVerify({ productId: "syncatch", email: "u20@b.com", code: "123456" }, "8.8.8.8")).status).toBe(400);
+    kv.advance(3601_000);
+    expect((await doVerify({ productId: "syncatch", email: "u21@b.com", code: "123456" }, "7.7.7.7")).status).toBe(400);
+  });
+
   it("invalid body -> 400 invalid", async () => {
     const res = await doVerify({ productId: "bro", email: "a@b.com", code: "123456" });
     expect(res.status).toBe(400);
@@ -228,6 +240,24 @@ describe("file", () => {
       const ok = await doFile(builds[0].url);
       expect(ok.headers.get("location")).toBe(SIGNED);
     }
+  });
+
+  it("HEAD has no side effects and leaves the allowance intact", async () => {
+    let resolved = 0;
+    deps.resolve = async () => {
+      resolved++;
+      return SIGNED;
+    };
+    const { builds } = await verified();
+    for (let i = 0; i < 5; i++) {
+      const res = fileHEAD();
+      expect(res.status).toBe(405);
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      expect(res.body).toBeNull();
+    }
+    expect(resolved).toBe(0);
+    for (let i = 0; i < 3; i++) expect((await doFile(builds[0].url)).headers.get("location")).toBe(SIGNED);
+    expect((await doFile(builds[0].url)).headers.get("location")).toMatch(/reason=used$/);
   });
 
   it("looks up builds by the token's product, passing the github token", async () => {
