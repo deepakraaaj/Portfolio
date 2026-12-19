@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
-import type { AppProduct } from "@/data/apps";
+import { tileLabel, type AppProduct } from "@/data/apps";
 import Watermark from "./Watermark";
 
 interface AppTileProps {
@@ -73,7 +73,7 @@ export default function AppTile({ app, index, onOpen, ref }: AppTileProps) {
       type="button"
       layoutId={"app-" + app.id}
       aria-haspopup="dialog"
-      aria-label={`${app.name}, ${app.pitch}`}
+      aria-label={tileLabel(app)}
       onClick={(e) => onOpen(app.id, e.currentTarget)}
       onPointerMove={onPointerMove}
       initial={{ opacity: 0, y: reduce ? 0 : 18 }}

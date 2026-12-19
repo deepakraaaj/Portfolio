@@ -119,7 +119,7 @@ export default function DownloadGate({ productId, productName, builds }: Downloa
     const r = await post<{ builds: Build[] }>("/api/download/verify", { productId, email: email.trim(), code });
     setBusy(false);
     if (r.ok) {
-      setReady(r.data.builds);
+      setReady(r.data.builds ?? []);
       focusNext.current = "ready";
       setStep("ready");
       return;

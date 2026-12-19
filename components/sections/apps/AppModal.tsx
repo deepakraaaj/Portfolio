@@ -60,7 +60,7 @@ export default function AppModal({ app, onClose }: AppModalProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !e.isComposing) {
         e.preventDefault();
         onClose();
         return;

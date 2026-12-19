@@ -1,6 +1,6 @@
 # Apps downloads: owner setup checklist
 
-The gated download (email code, then 3 downloads per 24h link) needs three external accounts and seven secrets. Do the steps in order. Never commit `.env.local` (it is gitignored; keep it that way).
+The gated download (email code, then 3 downloads per 24h link) needs three external accounts, seven required secrets, plus `SITE_URL` (eight env vars in all). Do the steps in order. Never commit `.env.local` (it is gitignored; keep it that way).
 
 | Env var | Comes from |
 |---|---|
@@ -14,7 +14,7 @@ The gated download (email code, then 3 downloads per 24h link) needs three exter
 ## 1. Upstash Redis (stores codes, rate limits, download counters)
 
 1. Sign up or log in to the Upstash console.
-2. Create a Redis database. Region: Mumbai (`ap-south-1`). Free plan is fine.
+2. Create a Redis database. Free plan is fine. Region: pick the Upstash region closest to where your Vercel functions run, because every download request makes several Redis calls. Vercel's default function region is Washington, D.C. (`iad1`), so choose US East (`us-east-1`) unless you change it. Alternatively, pin the function region to match the database (Vercel, Settings, Functions, Function Region); for example, if you pin functions to Mumbai (`bom1`), choose Mumbai (`ap-south-1`) here.
 3. Open the database, find the REST API section.
 4. Copy the REST URL into `UPSTASH_REDIS_REST_URL` and the REST token into `UPSTASH_REDIS_REST_TOKEN`. Use the read/write token, not the read-only one.
 
@@ -33,12 +33,12 @@ Limit note: a personal Gmail account allows roughly 500 sent emails per day. Eac
 
 1. GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.
 2. Resource owner: `deepakraaaj`.
-3. Repository access: Only select repositories, choose exactly: SynCatch, GroupTrace, knightscope, OmniDot, gallery.
+3. Repository access: Only select repositories, choose exactly: SynCatch, Thodari, knightscope, OmniDot, gallery.
 4. Permissions, Repository permissions: Contents = Read-only. Leave everything else at No access.
 5. Set an expiry (GitHub caps it; pick the longest you are comfortable with) and add a calendar reminder a week before it. When it expires, downloads start returning the 503 page.
 6. Copy the token (shown once) into `GITHUB_TOKEN`.
 
-Each repo needs a published release with a matching asset: SynCatch (`.apk`, `_amd64.deb`, `-setup.exe`), GroupTrace for Thodari (`Thodari-v*.apk`), knightscope, OmniDot, gallery (`.apk`). The exact patterns are in `lib/download/builds.ts`.
+Each repo needs a published release with a matching asset: SynCatch (`arm64-release.apk`, `_amd64.deb`, `-setup.exe`), Thodari (`Thodari-v*.apk`), knightscope, OmniDot, gallery (`.apk`). The exact patterns are in `lib/download/builds.ts`.
 
 ## 4. Token signing secret
 
@@ -52,14 +52,14 @@ Put the output in `DOWNLOAD_TOKEN_SECRET` (44 characters, passes the 32-characte
 
 Local, for testing:
 
-1. Create `.env.local` in the repo root with all seven vars from `.env.example`.
+1. Create `.env.local` in the repo root with all eight vars from `.env.example` (the seven required ones plus `SITE_URL`).
 2. `npm run dev`, open http://localhost:3000.
 3. Local `SITE_URL=http://localhost:3000` so emailed links point at your dev server. Without `SITE_URL` locally, the code has no fallback and every endpoint returns `server_misconfigured`.
 
 Production:
 
 1. Vercel, your project, Settings, Environment Variables.
-2. Add all seven vars plus `SITE_URL` for the Production environment. `SITE_URL` is your live URL, e.g. `https://yourdomain.com` (no trailing slash needed).
+2. Add the seven required vars plus `SITE_URL` for the Production environment. `SITE_URL` is your live URL, e.g. `https://yourdomain.com` (no trailing slash needed).
 3. If `SITE_URL` is unset, the code falls back to `https://$VERCEL_PROJECT_PRODUCTION_URL`, which is the `*.vercel.app` domain, not a custom domain. Set `SITE_URL` explicitly if you use a custom domain.
 
 ## 6. Redeploy
@@ -71,11 +71,11 @@ Env var changes only apply to new deployments. In Vercel, Deployments, open the 
 1. Open the site, go to Apps, pick Thodari, Get it, Android APK. Enter your name and your email.
    Expected: a 6-digit code email arrives within a minute.
 2. Enter a wrong code once. Expected: "That code isn't right."
-3. Enter the correct code. Expected: the verify succeeds and the APK download starts.
+3. Enter the correct code. Expected: "Verified. Your download is ready." with a download button for each build. Nothing starts on its own: click Android APK and the download starts (download 1 of 3).
 4. Check your inbox. Expected: a "your download link" email, and the owner alert at `OWNER_NOTIFY_EMAIL`.
 5. Click the emailed link. Expected: it opens `/download` and the APK downloads again (download 2 of 3).
 6. Download a third time, then a fourth time. Expected: the fourth goes to the "All 3 downloads used" page.
-7. Leak check: View Source, and open DevTools, Network. Expected: no `github.com` release or asset URL appears anywhere. The only download URL is `/api/download/file?token=...`, which answers 302. The GitHub URL appears only as the 302 `Location`, never in HTML or JSON.
+7. Leak check: View Source, and open DevTools, Network. Expected: no GitHub release or asset URL (`/releases/`, `api.github.com`, `githubusercontent.com`) appears anywhere. Public "Source code" links to `github.com/deepakraaaj/...` repo pages are expected and fine. The only download URL is `/api/download/file?token=...`, which answers 302. The GitHub URL appears only as the 302 `Location`, never in HTML or JSON.
 8. Repeat for one SynCatch build (Linux or Windows) if you published those.
 
 ## Troubleshooting
@@ -83,7 +83,7 @@ Env var changes only apply to new deployments. In Vercel, Deployments, open the 
 | What you see | Cause | Fix |
 |---|---|---|
 | "Something went wrong" and API returns `server_misconfigured` (500) | A required env var is empty or missing, `DOWNLOAD_TOKEN_SECRET` is under 32 chars, or neither `SITE_URL` nor Vercel's production URL is available | Check all 8 vars in the right environment, then redeploy. Server logs say "server misconfigured" without naming the var. |
-| "Too many requests. Try again in an hour." (`rate_limited`, 429) | More than 3 code requests per email per hour, or 10 per IP per hour | Wait an hour, or delete the rate-limit keys in the Upstash Data Browser when testing. |
+| "Too many requests. Try again in an hour." (`rate_limited`, 429) | More than 3 code requests per email per hour, 10 code requests per IP per hour, or 20 code checks per IP per hour | Wait an hour, or delete the rate-limit keys in the Upstash Data Browser when testing. |
 | "Couldn't send the email. Please try again." (`email_failed`, 502) | Gmail rejected the send: wrong or revoked App Password, 2-Step Verification off, wrong `GMAIL_USER`, or the daily send limit reached | Recreate the App Password, check the Vercel function logs for "code email failed", retry next day if over limit. |
 | "That code isn't right." (`wrong`) | Typo | Retry. 5 wrong attempts per code allowed. |
 | "Too many wrong tries" (`locked`) | 5 wrong attempts | Request a new code. |

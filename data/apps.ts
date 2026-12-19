@@ -62,7 +62,7 @@ export const apps: AppProduct[] = [
     categories: ["Mobile", "Web"],
     flagship: true,
     watermark: "route",
-    source: gh("GroupTrace"),
+    source: gh("Thodari"),
     accent: "#10A070",
     logo: "/apps/logos/thodari.png",
     why: "On a group ride, someone takes a wrong turn and nobody notices until the next stop. Thodari puts the whole group on one map and warns everyone the moment someone drifts away.",
@@ -129,14 +129,13 @@ export const apps: AppProduct[] = [
     categories: ["Web", "AI"],
     flagship: false,
     watermark: "fileStack",
-    live: "https://resume-warehouse.vercel.app",
     source: gh("Resume-warehouse"),
     accent: "#FFB547",
     logo: "/apps/logos/resumewarehouse.svg",
-    why: "Applying for Python, full-stack and GenAI roles means a different resume for each, with company research and interview practice scattered across notes and tabs. Resume Warehouse is my own collection of one-page resumes, one per role, plus a job-hunt workbench for everything around them.",
+    why: "Applying for Python, full stack and GenAI roles means a different resume for each, while company research and interview practice sit scattered across notes and tabs. Resume Warehouse keeps a one page resume for every role you target, plus a job hunt workbench for everything around it.",
     how: [
-      "Each role has its own versioned one-page resume, edited online, built to PDF and checked for page fit, contact links and buzzwords.",
-      "Researches each target company with numbered sources, and answers about me come only from facts I have confirmed.",
+      "Each role gets its own versioned one page resume, edited online, built to PDF and checked for page fit, contact links and buzzwords.",
+      "Researches each company you target with numbered sources, and answers about you use only the profile facts you mark as safe to claim.",
       "Voice mock interviews are transcribed and scored, and feed a readiness score for each company.",
     ],
     stack: ["Node.js", "React", "TypeScript", "Vite", "Puppeteer", "Gemini", "Vercel"],
@@ -194,7 +193,7 @@ export const apps: AppProduct[] = [
     source: gh("OmniDot"),
     accent: "#1FC7B2",
     logo: "/apps/logos/omnidot.svg",
-    why: "You plug in your phone at night but forget to switch on the socket, and wake up to a flat battery. OmniDot can say \"Charging started\" the moment power actually flows, so if you hear nothing, you know to check the switch.",
+    why: "You plug in your phone at night but forget to switch on the socket, and wake up to a flat battery. Leave OmniDot running and it says \"Charging started\" the moment power actually flows, so if you hear nothing, you know to check the switch.",
     how: [
       "Build \"when this happens, do that\" workflows from the charger, battery, unlock, headphones, Wi-Fi and WhatsApp messages.",
       "Actions include speaking in a calm voice, notifications, vibration and webhooks to Discord, Slack, Home Assistant or n8n.",
@@ -252,7 +251,7 @@ export const apps: AppProduct[] = [
     flagship: false,
     watermark: "clipboard",
     source: gh("stash"),
-    accent: "#a855f7",
+    accent: "#E95420",
     screenshot: "/apps/stash.png",
     why: "You copy a link, then copy something else, and the link is gone. Stash brings Windows-style clipboard history to Linux: press Super+V and pick anything you copied earlier.",
     how: [
@@ -304,4 +303,10 @@ export const apps: AppProduct[] = [
 
 export function filterApps(list: AppProduct[], chip: "All" | AppCategory): AppProduct[] {
   return chip === "All" ? list : list.filter((a) => a.categories.includes(chip));
+}
+
+// Accessible name for a tile: the visible Live/Download badges are inside the button,
+// so they must be part of its label.
+export function tileLabel(app: AppProduct): string {
+  return `${app.name}, ${app.pitch}` + (app.live ? ", live" : "") + (app.builds?.length ? ", download available" : "");
 }
