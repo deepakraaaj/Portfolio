@@ -44,9 +44,8 @@ export default function AppModal({ app, onClose }: AppModalProps) {
   const sm = useSyncExternalStore(subscribeSm, () => window.matchMedia(SM).matches, () => true);
   const titleId = `app-modal-title-${app.id}`;
 
-  // Focus in, lock scroll; on close, give focus back to whatever opened us (the tile).
+  // Focus in and lock scroll. Apps returns focus to the tile once the exit animation ends.
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
     const { body, documentElement: html } = document;
     const prev = { overflow: body.style.overflow, paddingRight: body.style.paddingRight };
     const gap = window.innerWidth - html.clientWidth;
@@ -56,7 +55,6 @@ export default function AppModal({ app, onClose }: AppModalProps) {
     return () => {
       body.style.overflow = prev.overflow;
       body.style.paddingRight = prev.paddingRight;
-      opener?.focus({ preventScroll: true });
     };
   }, []);
 

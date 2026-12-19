@@ -11,7 +11,8 @@ interface AppTileProps {
   app: AppProduct;
   /** Position in the current list; only used to stagger the entrance. */
   index: number;
-  onOpen: (id: string) => void;
+  /** Gets the tile element too, so focus can return to it when the popup closes. */
+  onOpen: (id: string, el: HTMLElement) => void;
   ref?: React.Ref<HTMLButtonElement>;
 }
 
@@ -73,7 +74,7 @@ export default function AppTile({ app, index, onOpen, ref }: AppTileProps) {
       layoutId={"app-" + app.id}
       aria-haspopup="dialog"
       aria-label={`${app.name}, ${app.pitch}`}
-      onClick={() => onOpen(app.id)}
+      onClick={(e) => onOpen(app.id, e.currentTarget)}
       onPointerMove={onPointerMove}
       initial={{ opacity: 0, y: reduce ? 0 : 18 }}
       whileInView={{ opacity: 1, y: 0 }}

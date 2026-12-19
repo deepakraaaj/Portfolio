@@ -69,6 +69,15 @@ export default function DownloadGate({ productId, productName, builds }: Downloa
   const focusBox = (i: number) => boxes.current[i]?.focus();
   // Boxes are disabled while a request runs, so focus that has to wait for one is applied after render.
   const pendingFocus = useRef<number | null>(null);
+  // Steps mount only after the previous one has animated out, so focus is handed over in a
+  // callback ref on the next step's first control instead of right after setStep.
+  const focusNext = useRef<"start" | "ready" | null>(null);
+  const takeFocus = (target: "start" | "ready") => (el: HTMLElement | null) => {
+    if (el && focusNext.current === target) {
+      focusNext.current = null;
+      el.focus();
+    }
+  };
   useEffect(() => {
     if (pendingFocus.current === null || busy) return;
     boxes.current[pendingFocus.current]?.focus();
@@ -76,6 +85,7 @@ export default function DownloadGate({ productId, productName, builds }: Downloa
   });
 
   const requestCode = async () => {
+    if (busy) return false;
     setBusy(true);
     setError(null);
     setNotice(null);
@@ -110,6 +120,7 @@ export default function DownloadGate({ productId, productName, builds }: Downloa
     setBusy(false);
     if (r.ok) {
       setReady(r.data.builds);
+      focusNext.current = "ready";
       setStep("ready");
       return;
     }
@@ -178,6 +189,7 @@ export default function DownloadGate({ productId, productName, builds }: Downloa
         {step === "idle" && (
           <motion.button
             key="idle"
+            ref={takeFocus("start")}
             {...swap}
             type="button"
             onClick={() => {
@@ -247,7 +259,14 @@ export default function DownloadGate({ productId, productName, builds }: Downloa
                 )}
                 Send me a code
               </button>
-              <button type="button" className={linkBtn} onClick={() => setStep("idle")}>
+              <button
+                type="button"
+                className={linkBtn}
+                onClick={() => {
+                  focusNext.current = "start";
+                  setStep("idle");
+                }}
+              >
                 Cancel
               </button>
             </div>
@@ -349,8 +368,8 @@ export default function DownloadGate({ productId, productName, builds }: Downloa
               Verified. Your download is ready.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {ready.map((b) => (
-                <a key={b.id} href={b.url} className={primaryBtn}>
+              {ready.map((b, i) => (
+                <a key={b.id} ref={i === 0 ? takeFocus("ready") : undefined} href={b.url} className={primaryBtn}>
                   <Download className="h-4 w-4" aria-hidden="true" />
                   {b.label}
                 </a>

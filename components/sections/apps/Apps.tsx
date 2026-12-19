@@ -15,6 +15,12 @@ export default function Apps() {
   const [openId, setOpenId] = useState<string | null>(null);
   const openApp = apps.find((a) => a.id === openId);
   const closeModal = useCallback(() => setOpenId(null), []);
+  // Safari and Firefox on macOS don't focus a button on click, so remember the tile itself.
+  const opener = useRef<HTMLElement | null>(null);
+  const openTile = useCallback((id: string, el: HTMLElement) => {
+    opener.current = el;
+    setOpenId(id);
+  }, []);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const visible = filterApps(apps, chip);
@@ -101,14 +107,16 @@ export default function Apps() {
           >
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((app, i) => (
-                <AppTile key={app.id} app={app} index={i} onOpen={setOpenId} />
+                <AppTile key={app.id} app={app} index={i} onOpen={openTile} />
               ))}
             </AnimatePresence>
           </div>
         </div>
       </section>
 
-      <AnimatePresence>{openApp && <AppModal key={openApp.id} app={openApp} onClose={closeModal} />}</AnimatePresence>
+      <AnimatePresence onExitComplete={() => opener.current?.focus({ preventScroll: true })}>
+        {openApp && <AppModal key={openApp.id} app={openApp} onClose={closeModal} />}
+      </AnimatePresence>
     </MotionConfig>
   );
 }
