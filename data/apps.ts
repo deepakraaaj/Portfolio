@@ -15,7 +15,7 @@ export interface AppProduct {
   source?: string; // only for public repos
   screenshot?: string; // "/apps/<id>.png"
   logo?: string; // "/apps/logos/<id>.svg|png"
-  accent: string; // provisional; replaced later with a colour sampled from the real logo
+  accent: string; // sampled from the real logo where there is one
   why: string;
   how: string[];
   stack: string[];
@@ -35,7 +35,9 @@ export const apps: AppProduct[] = [
     watermark: "hourglass",
     live: "https://syncatch.vercel.app/",
     source: gh("SynCatch"),
-    accent: "#f59e0b",
+    accent: "#FD8801",
+    logo: "/apps/logos/syncatch.svg",
+    screenshot: "/apps/syncatch.png",
     why: "Most productivity tools are built to capture everything, which makes it hard to stay on the one task that matters.",
     how: [
       "Offline-first local SQLite by default, with optional cloud sync.",
@@ -60,7 +62,8 @@ export const apps: AppProduct[] = [
     watermark: "route",
     live: "https://group-trace.vercel.app",
     source: gh("GroupTrace"),
-    accent: "#10b981",
+    accent: "#10A070",
+    logo: "/apps/logos/thodari.png",
     why: "On rides, treks and trips, people fall behind and nobody notices until it is too late. Thodari is Tamil for 'follow along'.",
     how: [
       "Everyone in the group shares their location.",
@@ -79,7 +82,9 @@ export const apps: AppProduct[] = [
     flagship: true,
     watermark: "knight",
     live: "https://knightscope-delta.vercel.app",
-    accent: "#8b5cf6",
+    accent: "#81B64C",
+    logo: "/apps/logos/knightscope.svg",
+    screenshot: "/apps/knightscope.png",
     why: "Every game teaches you something, but it is hard to spot the mistakes you keep repeating.",
     how: [
       "Reviews your finished games with Stockfish on your own device.",
@@ -101,6 +106,7 @@ export const apps: AppProduct[] = [
     live: "https://career-commit-dun.vercel.app",
     source: gh("CareerCommit"),
     accent: "#0ea5e9",
+    screenshot: "/apps/careercommit.png",
     why: "Tailoring a resume to each job is slow, and old versions get lost.",
     how: [
       "Keeps a version history of every resume.",
@@ -119,7 +125,8 @@ export const apps: AppProduct[] = [
     watermark: "blueprint",
     live: "https://vellarc.vercel.app",
     source: gh("Vellarc"),
-    accent: "#3b82f6",
+    accent: "#6D4CF2",
+    logo: "/apps/logos/specarc.svg",
     why: "Rough product ideas are hard to hand to a team until someone writes them down properly.",
     how: [
       "An AI interview turns a rough idea into a build-ready brief.",
@@ -139,6 +146,7 @@ export const apps: AppProduct[] = [
     live: "https://web-three-nu-14.vercel.app",
     source: gh("Thunai"),
     accent: "#ec4899",
+    screenshot: "/apps/thunai.png",
     why: "People in recovery need support in their own language, and caregivers need to know when something is wrong.",
     how: [
       "Multilingual, location-aware AI companion with Thunai and Sahara conversations.",
@@ -156,7 +164,9 @@ export const apps: AppProduct[] = [
     watermark: "anchor",
     live: "https://anchor-recovery-seven.vercel.app",
     source: gh("anchor-recovery"),
-    accent: "#14b8a6",
+    accent: "#7FE0C8",
+    logo: "/apps/logos/anchor.svg",
+    screenshot: "/apps/anchor.png",
     why: "In a craving or overdose scare, people cannot search or read long pages, and existing resources are long and text-heavy.",
     how: [
       "Zero-typing flows: tap a situation and intensity, speak, or take a photo.",
@@ -175,7 +185,8 @@ export const apps: AppProduct[] = [
     flagship: false,
     watermark: "bolt",
     source: gh("OmniDot"),
-    accent: "#f97316",
+    accent: "#1FC7B2",
+    logo: "/apps/logos/omnidot.svg",
     why: "Small daily automations and goals should not need an account or a cloud service.",
     how: [
       "Local-first: your data stays on your phone.",
@@ -193,7 +204,8 @@ export const apps: AppProduct[] = [
     categories: ["Mobile"],
     flagship: false,
     watermark: "imageLock",
-    accent: "#6366f1",
+    accent: "#E0915A",
+    logo: "/apps/logos/gallery.svg",
     why: "Photos you want kept private should not depend on an internet connection or a cloud service.",
     how: [
       "Works fully offline, and the app has no internet permission.",
