@@ -1,7 +1,7 @@
 export type AppCategory = "Mobile" | "Web" | "Desktop" | "AI";
 export type WatermarkIcon =
-  | "hourglass" | "route" | "knight" | "branch" | "blueprint" | "heart" | "anchor" | "bolt"
-  | "imageLock" | "mic" | "clipboard" | "lens" | "plug" | "taxi" | "wave";
+  | "hourglass" | "route" | "knight" | "branch" | "fileStack" | "blueprint" | "heart" | "bolt"
+  | "imageLock" | "mic" | "clipboard" | "lens" | "wave";
 
 export interface AppProduct {
   id: string;
@@ -27,9 +27,10 @@ const gh = (repo: string) => `https://github.com/deepakraaaj/${repo}`;
 
 export const apps: AppProduct[] = [
   {
+    // COPY: rewritten 2026-12-19, owner to review
     id: "syncatch",
     name: "SynCatch",
-    pitch: "Finish one mission at a time.",
+    pitch: "All your notes and tasks in one place.",
     tag: "Desktop focus workspace",
     categories: ["Desktop", "Mobile"],
     flagship: true,
@@ -39,11 +40,11 @@ export const apps: AppProduct[] = [
     accent: "#82E7DC",
     logo: "/apps/logos/syncatch.svg",
     screenshot: "/apps/syncatch.png",
-    why: "Most productivity tools are built to capture everything, which makes it hard to stay on the one task that matters.",
+    why: "Notes on your phone, tasks on your laptop, plans in a browser tab. SynCatch keeps them in one app, synced across mobile, web and desktop.",
     how: [
-      "Offline-first local SQLite by default, with optional cloud sync.",
-      "Three windows: the planner, an always-on-top HUD for the active task, and a global Quick Add popup.",
-      "An AI assistant that works the app through tool calls instead of only chatting.",
+      "Group work into missions. Every task has its own timer and a clear definition of done.",
+      "Works offline on local storage, with optional cloud sync so phone, web and desktop stay in step.",
+      "An always-on-top bar keeps your current task in view, and an AI assistant can add, finish and summarise tasks for you.",
     ],
     stack: ["Tauri 2", "Rust", "React 19", "TypeScript", "SQLite", "Supabase"],
     builds: [
@@ -53,10 +54,10 @@ export const apps: AppProduct[] = [
     ],
   },
   {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "thodari",
     name: "Thodari",
-    pitch: "Never lose anyone on the trip.",
+    pitch: "No one gets left behind.",
     tag: "Group location for rides and treks",
     categories: ["Mobile", "Web"],
     flagship: true,
@@ -64,19 +65,20 @@ export const apps: AppProduct[] = [
     source: gh("GroupTrace"),
     accent: "#10A070",
     logo: "/apps/logos/thodari.png",
-    why: "On rides, treks and trips, people fall behind and nobody notices until it is too late. Thodari is Tamil for 'follow along'.",
+    why: "On a group ride, someone takes a wrong turn and nobody notices until the next stop. Thodari puts the whole group on one map and warns everyone the moment someone drifts away.",
     how: [
-      "Everyone in the group shares their location.",
-      "You know the moment someone falls behind, and where they are.",
+      "Start a ride and share a 6-letter code. No account or phone number needed.",
+      "When someone drifts too far, everyone hears who it is, which street they are on and how far away, even with the phone locked.",
+      "One tap opens directions to them, and hold-to-talk sends a voice note to the whole group.",
     ],
     stack: ["Android", "Web"],
     builds: [{ id: "android", label: "Android APK" }],
   },
   {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "knightscope",
     name: "KnightScope",
-    pitch: "Learn from your own chess mistakes.",
+    pitch: "Free chess game reviews, no daily limit.",
     tag: "Chess game review and practice",
     categories: ["Mobile", "Web"],
     flagship: true,
@@ -86,20 +88,20 @@ export const apps: AppProduct[] = [
     logo: "/apps/logos/knightscope.svg",
     screenshot: "/apps/knightscope.png",
     screenshotDark: "/apps/knightscope-dark.png",
-    why: "Every game teaches you something, but it is hard to spot the mistakes you keep repeating.",
+    why: "Popular chess sites keep full game review behind a paywall or a daily limit. KnightScope reviews every game free, on your own phone, and turns the mistakes you repeat into practice.",
     how: [
-      "Reviews your finished games with Stockfish on your own device.",
-      "Remembers repeated mistakes and turns them into practice positions from your own games.",
-      "One codebase for a web app (installable PWA), Android and iOS, with no accounts, API keys or servers.",
+      "Stockfish runs on your own device, so there are no accounts, API keys, servers or review limits.",
+      "Remembers the mistakes you keep making and turns them into practice positions from your own games.",
+      "One codebase ships as an installable web app, an Android app and an iOS project.",
     ],
     stack: ["TypeScript", "Stockfish", "Capacitor", "PWA", "Vitest", "Playwright"],
     builds: [{ id: "android", label: "Android APK" }],
   },
   {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "raceum",
     name: "Raceum",
-    pitch: "Build resumes that fit the job.",
+    pitch: "Stop losing track of your resume versions.",
     tag: "AI resume builder",
     categories: ["Web", "AI"],
     flagship: false,
@@ -110,18 +112,40 @@ export const apps: AppProduct[] = [
     logo: "/apps/logos/raceum.svg",
     screenshot: "/apps/raceum.png",
     screenshotDark: "/apps/raceum-dark.png",
-    why: "Tailoring a resume to each job is slow, and old versions get lost.",
+    why: "You tweak your resume for every role you apply to, and soon you have five files called final_v3 and no idea which one went where. Raceum keeps a resume for each application with its full version history, so you can always find the one you sent.",
     how: [
-      "Keeps a version history of every resume.",
-      "Parses an existing resume and matches it against a job description.",
+      "Every saved version keeps a full copy and a short note on what changed, suggested for you.",
+      "Upload your current resume and Raceum reads it in, so you never start from a blank page.",
+      "Paste a job description to get a fit score with the skills you match and the ones you are missing.",
     ],
     stack: ["Next.js", "TypeScript", "Supabase"],
   },
   {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
+    id: "resumewarehouse",
+    name: "Resume Warehouse",
+    pitch: "One tailored resume per role, ready to send.",
+    tag: "Versioned resumes and a job-hunt workbench",
+    categories: ["Web", "AI"],
+    flagship: false,
+    watermark: "fileStack",
+    live: "https://resume-warehouse.vercel.app",
+    source: gh("Resume-warehouse"),
+    accent: "#FFB547",
+    logo: "/apps/logos/resumewarehouse.svg",
+    why: "Applying for Python, full-stack and GenAI roles means a different resume for each, with company research and interview practice scattered across notes and tabs. Resume Warehouse is my own collection of one-page resumes, one per role, plus a job-hunt workbench for everything around them.",
+    how: [
+      "Each role has its own versioned one-page resume, edited online, built to PDF and checked for page fit, contact links and buzzwords.",
+      "Researches each target company with numbered sources, and answers about me come only from facts I have confirmed.",
+      "Voice mock interviews are transcribed and scored, and feed a readiness score for each company.",
+    ],
+    stack: ["Node.js", "React", "TypeScript", "Vite", "Puppeteer", "Gemini", "Vercel"],
+  },
+  {
+    // COPY: rewritten 2026-12-19, owner to review
     id: "specarc",
     name: "SpecArc",
-    pitch: "Turn rough ideas into build-ready briefs.",
+    pitch: "Turn a rough idea into a clear plan.",
     tag: "AI product briefs and architecture",
     categories: ["Web", "AI"],
     flagship: false,
@@ -129,18 +153,19 @@ export const apps: AppProduct[] = [
     source: gh("Vellarc"),
     accent: "#6D4CF2",
     logo: "/apps/logos/specarc.svg",
-    why: "Rough product ideas are hard to hand to a team until someone writes them down properly.",
+    why: "You have an app idea in your head, but when you explain it to a developer it comes out vague and half finished. SpecArc interviews you about the idea and turns your answers into a build-ready brief with an architecture diagram.",
     how: [
-      "An AI interview turns a rough idea into a build-ready brief.",
-      "Generates architecture diagrams alongside the brief.",
+      "An AI assistant asks you questions and drafts a structured brief from your answers.",
+      "A step-by-step editor covers the problem, users, features, metrics, design, testing and deployment.",
+      "Draw the system architecture by hand or let AI suggest one from the brief. The AI key stays on the server.",
     ],
     stack: ["React", "Supabase", "Gemini"],
   },
   {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "thunai",
     name: "Thunai",
-    pitch: "A recovery companion that speaks your language.",
+    pitch: "Support in your language when a craving hits.",
     tag: "Multilingual AI recovery companion",
     categories: ["Web", "AI"],
     flagship: false,
@@ -149,40 +174,19 @@ export const apps: AppProduct[] = [
     source: gh("Thunai"),
     accent: "#ec4899",
     screenshot: "/apps/thunai.png",
-    why: "People in recovery need support in their own language, and caregivers need to know when something is wrong.",
+    why: "When you are trying to quit alcohol or tobacco, the hardest part is the few minutes a craving hits, and typing out how you feel is the last thing you can do. Thunai responds with one tap, in your own language, and brings in someone you trust.",
     how: [
-      "Multilingual, location-aware AI companion with Thunai and Sahara conversations.",
-      "One-tap SOS, savings motivation, and realtime caregiver alerts.",
+      "One-tap SOS gives a spoken, personal coping response and a direct call to your chosen supporter.",
+      "Talks naturally in English, Tamil, Tanglish, Hindi and Hinglish.",
+      "Warns you near a familiar wine shop, shows the money you have saved, and sends live alerts to a caregiver.",
     ],
     stack: ["Supabase", "AI", "Realtime alerts"],
   },
   {
-    id: "anchor",
-    name: "Anchor",
-    pitch: "Calm, tap-first help in a craving.",
-    tag: "Recovery companion",
-    categories: ["Web", "AI"],
-    flagship: false,
-    watermark: "anchor",
-    live: "https://anchor-recovery-seven.vercel.app",
-    source: gh("anchor-recovery"),
-    accent: "#7FE0C8",
-    logo: "/apps/logos/anchor.svg",
-    screenshot: "/apps/anchor.png",
-    screenshotDark: "/apps/anchor-dark.png",
-    why: "In a craving or overdose scare, people cannot search or read long pages, and existing resources are long and text-heavy.",
-    how: [
-      "Zero-typing flows: tap a situation and intensity, speak, or take a photo.",
-      "Safety rules can only raise urgency, and helpline numbers come from a verified list, never from the model.",
-      "If Gemini is down it returns real helplines instead of fake output.",
-    ],
-    stack: ["Node.js", "Express", "Gemini API", "Docker", "Cloud Run"],
-  },
-  {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "omnidot",
     name: "OmniDot",
-    pitch: "Small automations and daily goals.",
+    pitch: "Small automations for the little things you forget.",
     tag: "Local-first Android automations",
     categories: ["Mobile"],
     flagship: false,
@@ -190,56 +194,59 @@ export const apps: AppProduct[] = [
     source: gh("OmniDot"),
     accent: "#1FC7B2",
     logo: "/apps/logos/omnidot.svg",
-    why: "Small daily automations and goals should not need an account or a cloud service.",
+    why: "You plug in your phone at night but forget to switch on the socket, and wake up to a flat battery. OmniDot can say \"Charging started\" the moment power actually flows, so if you hear nothing, you know to check the switch.",
     how: [
-      "Local-first: your data stays on your phone.",
-      "Event-triggered workflows and lock-screen dot views.",
+      "Build \"when this happens, do that\" workflows from the charger, battery, unlock, headphones, Wi-Fi and WhatsApp messages.",
+      "Actions include speaking in a calm voice, notifications, vibration and webhooks to Discord, Slack, Home Assistant or n8n.",
+      "Daily goals show up as dots on your lock screen, and your data stays on your phone.",
     ],
     stack: ["Android"],
     builds: [{ id: "android", label: "Android APK" }],
   },
   {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "gallery",
     name: "Gallery",
-    pitch: "An offline gallery with a hidden vault.",
+    pitch: "A gallery that keeps private photos private.",
     tag: "Private offline photo gallery",
     categories: ["Mobile"],
     flagship: false,
     watermark: "imageLock",
     accent: "#E0915A",
     logo: "/apps/logos/gallery.svg",
-    why: "Photos you want kept private should not depend on an internet connection or a cloud service.",
+    why: "You hand your phone to a friend to show one photo, and they start swiping. Gallery works like a normal phone gallery, but keeps sensitive photos in a hidden, encrypted space, and the app has no internet access at all.",
     how: [
-      "Works fully offline, and the app has no internet permission.",
-      "A hidden, encrypted Private space for sensitive photos.",
+      "A hidden Private space with no icon or label anywhere, opened by fingerprint or PIN, locks the moment you leave.",
+      "Hidden photos are encrypted on the phone, and screenshots are blocked inside Private.",
+      "Timeline, albums and memories all work offline. Nothing leaves the phone: no cloud, accounts or analytics.",
     ],
     stack: ["Android"],
     builds: [{ id: "android", label: "Android APK" }],
   },
   {
+    // COPY: rewritten 2026-12-19, owner to review
     id: "bro",
     name: "Bro",
-    pitch: "Control your Linux laptop by voice.",
+    pitch: "Use your Linux laptop without touching it.",
     tag: "Hands-free voice control for Ubuntu",
     categories: ["Desktop", "AI"],
     flagship: false,
     watermark: "mic",
     source: gh("Bro"),
     accent: "#ef4444",
-    why: "When your hands or keyboard cannot be used, there is no simple way to drive a Linux desktop.",
+    why: "Your hands are full or the keyboard is out of reach, and you just want to pause the video or turn the volume down. Bro lets you run an Ubuntu laptop by voice, and the microphone stays closed until you ask.",
     how: [
-      "A rule-based router handles most commands instantly, with a small model only for odd phrasing.",
-      "The mic stays closed until you ask, and risky actions need a spoken yes.",
-      "Runs on a normal CPU, with questions answered by a local Ollama model.",
+      "Say things like \"pause\", \"volume 40\" or \"connect to my headphones\". Simple rules handle most commands instantly.",
+      "Copes with imperfect speech by matching names against your real apps, Wi-Fi networks and Bluetooth devices.",
+      "Runs on a normal laptop CPU, answers questions with a local model, and waits for a spoken yes before anything risky.",
     ],
     stack: ["Python", "Ollama", "openWakeWord", "Piper TTS", "systemd"],
   },
   {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "stash",
     name: "Stash",
-    pitch: "Clipboard history for Linux.",
+    pitch: "Get back what you copied ten minutes ago.",
     tag: "Win+V style clipboard manager",
     categories: ["Desktop"],
     flagship: false,
@@ -247,80 +254,50 @@ export const apps: AppProduct[] = [
     source: gh("stash"),
     accent: "#a855f7",
     screenshot: "/apps/stash.png",
-    why: "Linux has no built-in clipboard history like the Windows Win+V popup.",
+    why: "You copy a link, then copy something else, and the link is gone. Stash brings Windows-style clipboard history to Linux: press Super+V and pick anything you copied earlier.",
     how: [
-      "An instant Super+V popup with your recent text and images.",
-      "Pin items and auto-paste. Ready for GNOME Wayland.",
+      "The popup opens at your pointer in about 25 ms and pastes your pick straight into the app you were using.",
+      "Keeps text and images, and pinned favourites survive restarts and Clear all.",
+      "Built for GNOME on Wayland. Skips items password managers mark as secret, and keeps history on your machine only.",
     ],
     stack: ["Linux", "GNOME Wayland"],
   },
   {
+    // COPY: rewritten 2026-12-19, owner to review
     id: "trustlens",
     name: "TrustLens AI",
-    pitch: "Know if a star rating deserves trust.",
+    pitch: "Is that 4.5-star rating real?",
     tag: "Chrome extension for review trust",
     categories: ["AI"],
     flagship: false,
     watermark: "lens",
     source: gh("TrustLens-AI-"),
     accent: "#22c55e",
-    why: "Marketplace star ratings include reviews about the wrong product, duplicates and rating bursts, and nothing on the page warns the shopper.",
+    why: "On shopping sites like Amazon and Flipkart, a product shows 4.5 stars, but open the reviews and they are missing or describe a different product. TrustLens checks the reviews behind the rating and tells you whether it deserves your trust, and why.",
     how: [
-      "Scores the rating itself, with every score traced to a named signal and a plain-language reason.",
-      "Runs embeddings and sentiment locally with open models, so the core needs no external LLM call.",
-      "The popup shows BUY, CAUTION or AVOID with the reasons.",
+      "Flags reviews about a different product or variant, duplicates, sudden rating bursts and 5-star ratings with negative text.",
+      "Shows a trust-adjusted rating next to the original, a plain-language reason for every score, and a BUY, CAUTION or AVOID verdict.",
+      "Works on Amazon product pages today. Open models run the analysis, so no paid AI service is needed.",
     ],
     stack: ["TypeScript", "WXT", "Python", "FastAPI", "scikit-learn"],
   },
   {
-    // COPY: needs owner review
-    id: "fastmcp",
-    name: "FastMCP",
-    pitch: "Let AI agents safely query business data.",
-    tag: "Multi-app MCP server",
-    categories: ["AI"],
-    flagship: false,
-    watermark: "plug",
-    source: gh("FastMCP"),
-    accent: "#06b6d4",
-    why: "Enterprise AI agents need a safe way to find and use data across several applications.",
-    how: [
-      "One MCP server for multiple apps, with schema discovery and workflows.",
-      "Guarded SQL execution, served with vLLM.",
-    ],
-    stack: ["FastMCP", "vLLM", "SQL"],
-  },
-  {
-    id: "nyctaxi",
-    name: "NYC Taxi ETL",
-    pitch: "Millions of taxi trips, cleaned and loaded.",
-    tag: "Data pipeline",
-    categories: ["AI"],
-    flagship: false,
-    watermark: "taxi",
-    source: gh("nyc-taxi-etl-pipeline"),
-    accent: "#eab308",
-    why: "Raw public taxi trip data is messy, with bad timestamps, impossible values and duplicates that break analysis if loaded as-is.",
-    how: [
-      "Rejected rows are quarantined with the rule they broke instead of deleted.",
-      "Each month is replaced in one transaction, so re-runs never duplicate data.",
-      "Quality gates run inside the load and roll back on any failure.",
-    ],
-    stack: ["Python", "DuckDB", "pandas", "SQL", "Docker", "GitHub Actions"],
-  },
-  {
-    // COPY: needs owner review
+    // COPY: rewritten 2026-12-19, owner to review
     id: "soundcraft",
     name: "SoundCraft Studio",
-    pitch: "Music theory and arrangement, on your desktop.",
+    pitch: "Hear the music theory you are learning.",
     tag: "Music theory and arrangement engine",
     categories: ["Desktop"],
     flagship: false,
     watermark: "wave",
     source: gh("SoundTrack"),
     accent: "#d946ef",
-    why: "Working out harmony and arrangement by hand is slow.",
-    how: ["A desktop music theory, harmony and arrangement engine built natively in C++ with JUCE."],
+    why: "Music theory books explain chords and progressions, but you cannot hear them on the page. SoundCraft Studio is a desktop app with a playable piano and synth, built on engines for harmony, rhythm and arrangement.",
+    how: [
+      "Separate C++ engines for harmony, rhythm, theory, analysis and arrangement, coordinated by one state manager.",
+      "A built-in synth with sine, square, sawtooth and triangle waves, played from an on-screen piano.",
+      "Import a song's details as JSON and it maps out the chord progression.",
+    ],
     stack: ["C++", "JUCE"],
   },
 ];

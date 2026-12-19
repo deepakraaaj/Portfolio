@@ -8,10 +8,21 @@ import { apps, filterApps } from "@/data/apps";
 import { builds } from "@/lib/download/builds";
 
 describe("apps catalog", () => {
-  it("has the 15 products with flagships first", () => {
-    expect(apps).toHaveLength(15);
+  it("has the 13 products with flagships first", () => {
+    expect(apps).toHaveLength(13);
+    expect(apps.map((a) => a.id)).toEqual([
+      "syncatch", "thodari", "knightscope", "raceum", "resumewarehouse", "specarc", "thunai",
+      "omnidot", "gallery", "bro", "stash", "trustlens", "soundcraft",
+    ]);
     expect(apps.filter((a) => a.flagship).map((a) => a.id)).toEqual(["syncatch", "thodari", "knightscope"]);
-    expect(new Set(apps.map((a) => a.id)).size).toBe(15);
+    expect(new Set(apps.map((a) => a.id)).size).toBe(13);
+  });
+  it("keeps copy short and free of em dashes", () => {
+    for (const a of apps) {
+      expect(a.pitch.split(/\s+/).length, a.id).toBeLessThanOrEqual(8);
+      expect(a.how, a.id).toHaveLength(3);
+      expect(JSON.stringify([a.pitch, a.why, a.how]), a.id).not.toMatch(/[\u2013\u2014]/);
+    }
   });
   it("uses current display names", () => {
     expect(apps.find((a) => a.id === "thodari")!.name).toBe("Thodari");
@@ -37,7 +48,7 @@ describe("apps catalog", () => {
   });
   it("filters by chip", () => {
     expect(filterApps(apps, "Mobile").every((a) => a.categories.includes("Mobile"))).toBe(true);
-    expect(filterApps(apps, "All")).toHaveLength(15);
+    expect(filterApps(apps, "All")).toHaveLength(13);
   });
   it("builds.ts and apps.ts agree", () => {
     for (const a of apps) {
