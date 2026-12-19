@@ -83,5 +83,7 @@ export async function consumeDownload(kv: KV, tid: string): Promise<boolean> {
 }
 
 export async function refundDownload(kv: KV, tid: string): Promise<void> {
-  await kv.incr(`dl:${tid}`);
+  const key = `dl:${tid}`;
+  await kv.incr(key);
+  await kv.expire(key, DL_TTL);
 }

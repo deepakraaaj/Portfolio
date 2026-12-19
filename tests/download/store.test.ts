@@ -84,7 +84,17 @@ describe("download allowance", () => {
   });
   it("rejects unknown tid and leaves no negative key behind", async () => {
     expect(await consumeDownload(kv, "nope")).toBe(false);
-    expect(await kv.get<number>("dl:nope")).not.toBeLessThan(0);
+    expect(await kv.get<number>("dl:nope")).toBe(0);
+    kv.advance(86401_000);
+    expect(await kv.get<number>("dl:nope")).toBeNull();
+  });
+  it("refund on an expired key does not leave an immortal key", async () => {
+    await grantDownloads(kv, "t5");
+    kv.advance(86401_000);
+    await refundDownload(kv, "t5");
+    expect(await kv.get<number>("dl:t5")).toBe(1);
+    kv.advance(86401_000);
+    expect(await kv.get<number>("dl:t5")).toBeNull();
   });
   it("refund restores one download", async () => {
     await grantDownloads(kv, "t3");

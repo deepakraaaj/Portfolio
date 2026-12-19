@@ -35,7 +35,20 @@ describe("apps catalog", () => {
   });
   it("builds.ts and apps.ts agree", () => {
     for (const a of apps) {
-      expect((a.builds ?? []).map((b) => b.id)).toEqual((builds[a.id] ?? []).map((b) => b.id));
+      expect(a.builds ?? []).toEqual((builds[a.id] ?? []).map((b) => ({ id: b.id, label: b.label })));
     }
+  });
+  it("build regexes match real asset names and reject siblings", () => {
+    const m = (app: string, id: string, name: string) => builds[app].find((b) => b.id === id)!.asset.test(name);
+    expect(m("syncatch", "android", "app-universal-release.apk")).toBe(true);
+    expect(m("syncatch", "android", "app-universal-release.aab")).toBe(false);
+    expect(m("syncatch", "linux", "SynCatch_0.7.10_amd64.deb")).toBe(true);
+    expect(m("syncatch", "windows", "SynCatch_0.7.10_x64-setup.exe")).toBe(true);
+    expect(m("thodari", "android", "Thodari-v0.1.2.apk")).toBe(true);
+    expect(m("thodari", "android", "Thodari.apk")).toBe(false);
+    expect(m("knightscope", "android", "KnightScope-1.0.3.apk")).toBe(true);
+    expect(m("knightscope", "android", "KnightScope-1.0.3.apk.sha256")).toBe(false);
+    expect(m("omnidot", "android", "OmniDot-v1.3.0.apk")).toBe(true);
+    expect(m("gallery", "android", "gallery-v0.1.0.apk")).toBe(true);
   });
 });
