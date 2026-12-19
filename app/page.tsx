@@ -1,6 +1,7 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
+import Apps from "@/components/sections/apps/Apps";
 import Journey from "@/components/sections/Journey";
 import Skills from "@/components/sections/skills-variants/SkillsLedger";
 import HowIWork from "@/components/sections/HowIWork";
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main className="grow">
         <Hero />
+        <Apps />
         <Journey />
         <Skills />
         <HowIWork />

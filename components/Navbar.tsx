@@ -85,6 +85,7 @@ export default function Navbar() {
   };
 
   const navLinks = [
+    { label: "Apps", href: "#apps" },
     { label: "Journey", href: "#journey" },
     { label: "Skills", href: "#skills" },
     { label: "Approach", href: "#approach" },

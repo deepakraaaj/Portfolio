@@ -8,6 +8,8 @@ interface SectionHeadingProps {
   eyebrow: string;
   title: string;
   description?: string;
+  /** Optional id on the title, for aria-labelledby on the section. */
+  titleId?: string;
 }
 
 /**
@@ -20,13 +22,14 @@ export default function SectionHeading({
   eyebrow,
   title,
   description,
+  titleId,
 }: SectionHeadingProps) {
   return (
     <div className="text-center md:text-left">
       <span className="text-xs font-bold font-mono tracking-[0.2em] text-indigo-600 dark:text-indigo-400 uppercase">
         {eyebrow}
       </span>
-      <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-mono">
+      <h2 id={titleId} className="mt-2 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-mono">
         {title}
       </h2>
       <motion.div
