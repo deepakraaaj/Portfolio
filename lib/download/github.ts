@@ -35,6 +35,18 @@ async function latestAssets(build: AppBuild, token: string, fetchFn: typeof fetc
   return assets;
 }
 
+// Only a signed CDN URL may reach the browser. A renamed repo answers 301 with an
+// api.github.com URL, which would download GitHub JSON and burn an allowance.
+function isSignedAssetUrl(location: string): boolean {
+  try {
+    const u = new URL(location);
+    const host = u.hostname.toLowerCase();
+    return u.protocol === "https:" && host !== "github.com" && !host.endsWith(".github.com");
+  } catch {
+    return false;
+  }
+}
+
 // Errors are deliberately generic: never include URLs, repo paths or upstream messages.
 export async function resolveAssetUrl(
   build: AppBuild,
@@ -54,7 +66,8 @@ export async function resolveAssetUrl(
       redirect: "manual",
     });
     const location = res.headers.get("location");
-    if (res.status < 300 || res.status >= 400 || !location) throw new AssetUnavailable();
+    if ((res.status !== 302 && res.status !== 307) || !location || !isSignedAssetUrl(location))
+      throw new AssetUnavailable();
     return location;
   } catch (e) {
     throw e instanceof AssetUnavailable ? e : new AssetUnavailable();

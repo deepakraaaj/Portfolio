@@ -15,11 +15,11 @@ const apk = (repo: string, asset: RegExp = /\.apk$/): AppBuild => ({
 
 export const builds: Record<string, AppBuild[]> = {
   syncatch: [
-    apk("SynCatch"),
+    apk("SynCatch", /arm64-release\.apk$/),
     { id: "linux", label: "Linux (.deb)", owner, repo: "SynCatch", asset: /_amd64\.deb$/ },
     { id: "windows", label: "Windows (.exe)", owner, repo: "SynCatch", asset: /-setup\.exe$/ },
   ],
-  thodari: [apk("GroupTrace", /^Thodari-v.*\.apk$/)],
+  thodari: [apk("Thodari", /^Thodari-v.*\.apk$/)],
   knightscope: [apk("knightscope")],
   omnidot: [apk("OmniDot")],
   gallery: [apk("gallery")],

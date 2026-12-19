@@ -57,6 +57,25 @@ describe("resolveAssetUrl", () => {
     const m = fake(["a.apk"], new Response(null, { status: 302 }));
     await expect(resolveAssetUrl(mk("l", /\.apk$/), "t", f(m))).rejects.toBeInstanceOf(AssetUnavailable);
   });
+  it("throws on a 301 to api.github.com (renamed repo), never returning the API URL", async () => {
+    const loc = "https://api.github.com/repositories/1/releases/assets/100";
+    const m = fake(["a.apk"], new Response(null, { status: 301, headers: { Location: loc } }));
+    await expect(resolveAssetUrl(mk("r301", /\.apk$/), "t", f(m))).rejects.toBeInstanceOf(AssetUnavailable);
+  });
+  it("throws on a 302 whose Location is api.github.com", async () => {
+    const loc = "https://api.github.com/repositories/1/releases/assets/100";
+    const m = fake(["a.apk"], new Response(null, { status: 302, headers: { Location: loc } }));
+    await expect(resolveAssetUrl(mk("rapi", /\.apk$/), "t", f(m))).rejects.toBeInstanceOf(AssetUnavailable);
+  });
+  it("throws on a non-https Location", async () => {
+    const m = fake(["a.apk"], new Response(null, { status: 302, headers: { Location: "http://objects.githubusercontent.com/x" } }));
+    await expect(resolveAssetUrl(mk("rhttp", /\.apk$/), "t", f(m))).rejects.toBeInstanceOf(AssetUnavailable);
+  });
+  it("accepts a 307 to the release-assets CDN", async () => {
+    const loc = "https://release-assets.githubusercontent.com/x?sig=1";
+    const m = fake(["a.apk"], new Response(null, { status: 307, headers: { Location: loc } }));
+    expect(await resolveAssetUrl(mk("r307", /\.apk$/), "t", f(m))).toBe(loc);
+  });
   it("throws on a non-redirect asset status", async () => {
     const m = fake(["a.apk"], new Response(null, { status: 403 }));
     await expect(resolveAssetUrl(mk("s", /\.apk$/), "t", f(m))).rejects.toBeInstanceOf(AssetUnavailable);
